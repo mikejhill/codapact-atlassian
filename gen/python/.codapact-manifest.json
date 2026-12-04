@@ -1,0 +1,68 @@
+{
+  "config_sha256": "6b1630bedad5cd373d43782b5b48d09de05f9fd9a48674a449db65d10e35c9af",
+  "files": {
+    "README.md": "f0c0e0d4e36cb7a03614b2f6fe3454200e37eae21ae7d34e9ef12797362ba2bc",
+    "pyproject.toml": "99dd63c6a98996749423a6b60954b43554340673a65b10f344e7f16aba43bdcb",
+    "src/codapact_atlassian/__init__.py": "3f8520699fcec7d8b424893d67361a24eb63be7e46eca815a138c2bc8ef4cf0e",
+    "src/codapact_atlassian/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
+    "src/codapact_atlassian/_docformat.py": "93d9d1bb44f97c43865f8d159738a4a640767788c2563559e8e704010fb84f2c",
+    "src/codapact_atlassian/_model.json": "0dbb433c8dfa6e0d774a5627314c9e9cd13440e370fd13b02054cb536410c4c7",
+    "src/codapact_atlassian/cli.py": "9ce3b71917ed2bbaa65960d57401eaf46f1d9d33e4700dd4a3f4ad6d2973f925",
+    "src/codapact_atlassian/client.py": "246fdcff410e2e83f454bedd019a948d8bb43b42e2f63eb7c86f52315a5ff0bf",
+    "src/codapact_atlassian/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/codapact_atlassian/skill/SKILL.md": "11a8936771fcf7fc6becdd03dab3eca795846ea936e64c1ac8371c747d8b73f2",
+    "src/codapact_atlassian/types.py": "db6d83bbe1ec46b88e6328fcffd235a9a84180468e23976fa4c8cb1aad84393b",
+    "tests/e2e.json": "917b5b6ad3562e1240b6a5f3121309733505bbc3f1d352b675fa3e77053420bc",
+    "tests/test_e2e.py": "b89a0d338268695a7f0e7faf4e703eefe7485cb44133fba05b2c6781f1e256c9"
+  },
+  "generated_at": "2026-12-04T05:49:16Z",
+  "generator": "codapact/0.20.0",
+  "source": {
+    "sha256": "96789e83ef0eb3afeeaf22547585b493f5a3f55c268a6857fc6cbacff62f699f",
+    "sources": [
+      {
+        "location": "contracts/jira-platform.json",
+        "name": "jira",
+        "sha256": "6959d1b5b20c5388a006d56fd33dff35634c82c652d53416b87cc61f135ce00a",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+      },
+      {
+        "location": "contracts/jira-software.json",
+        "name": "agile",
+        "sha256": "4e108d54b99064475c6ba0f986cce46dcace81336e034b58a5400b93174b927a",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/software/swagger.v3.json"
+      },
+      {
+        "location": "contracts/jira-service-management.json",
+        "name": "service-desk",
+        "sha256": "d76f1775926a9d25f090f15c1614210924686cd3682885fba3bd68b42b18b838",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/service-desk/swagger.v3.json"
+      },
+      {
+        "location": "contracts/confluence-v2.json",
+        "name": "confluence",
+        "sha256": "40535e2a2c01547d53d824d68299098c9073e5bf7ed98a71634706759becfa31",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json"
+      },
+      {
+        "location": "contracts/confluence-v1.json",
+        "name": "confluence-v1",
+        "sha256": "f80279e4beace901a20174044ff3dc1cf047ea9486c3dd6eff57e33e4161bf12",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/confluence/swagger.v3.json"
+      },
+      {
+        "location": "contracts/teams.json",
+        "name": "teams",
+        "sha256": "73cc90850588e1d920a36ed2fa4d692c06cb603ada4b31f1c53c6d7043127f24",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/platform/teams/swagger-public-api-v1.v3.json"
+      }
+    ]
+  },
+  "version": 1
+}

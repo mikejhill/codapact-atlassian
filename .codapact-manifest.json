@@ -1,0 +1,56 @@
+{
+  "config_sha256": "6b1630bedad5cd373d43782b5b48d09de05f9fd9a48674a449db65d10e35c9af",
+  "files": {
+    "README.md": "95a7743cc607a138f31fb27acff9640231fa10225de80bda9a34619a93361a69"
+  },
+  "generated_at": "2026-12-04T05:49:16Z",
+  "generator": "codapact/0.20.0",
+  "source": {
+    "sha256": "96789e83ef0eb3afeeaf22547585b493f5a3f55c268a6857fc6cbacff62f699f",
+    "sources": [
+      {
+        "location": "contracts/jira-platform.json",
+        "name": "jira",
+        "sha256": "6959d1b5b20c5388a006d56fd33dff35634c82c652d53416b87cc61f135ce00a",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json"
+      },
+      {
+        "location": "contracts/jira-software.json",
+        "name": "agile",
+        "sha256": "4e108d54b99064475c6ba0f986cce46dcace81336e034b58a5400b93174b927a",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/software/swagger.v3.json"
+      },
+      {
+        "location": "contracts/jira-service-management.json",
+        "name": "service-desk",
+        "sha256": "d76f1775926a9d25f090f15c1614210924686cd3682885fba3bd68b42b18b838",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/jira/service-desk/swagger.v3.json"
+      },
+      {
+        "location": "contracts/confluence-v2.json",
+        "name": "confluence",
+        "sha256": "40535e2a2c01547d53d824d68299098c9073e5bf7ed98a71634706759becfa31",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json"
+      },
+      {
+        "location": "contracts/confluence-v1.json",
+        "name": "confluence-v1",
+        "sha256": "f80279e4beace901a20174044ff3dc1cf047ea9486c3dd6eff57e33e4161bf12",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/cloud/confluence/swagger.v3.json"
+      },
+      {
+        "location": "contracts/teams.json",
+        "name": "teams",
+        "sha256": "73cc90850588e1d920a36ed2fa4d692c06cb603ada4b31f1c53c6d7043127f24",
+        "type": "openapi",
+        "upstream": "https://dac-static.atlassian.com/platform/teams/swagger-public-api-v1.v3.json"
+      }
+    ]
+  },
+  "version": 1
+}

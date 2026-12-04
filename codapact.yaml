@@ -1,0 +1,217 @@
+version: 1
+api:
+  name: Atlassian Cloud
+  docs: Jira, Jira Software (Agile), Jira Service Management, Confluence and Teams on one Atlassian Cloud site.
+sources:
+  - name: jira
+    type: openapi
+    path: contracts/jira-platform.json
+    upstream: https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json
+    shape:
+      - select:
+          include: ["/rest/api/3/*"]
+          exclude: [searchForIssuesUsingJql, searchForIssuesUsingJqlPost]   # removed by Atlassian
+      - rename:
+          operations:
+            search_and_reconsile_issues_using_jql: search_issues
+            search_and_reconsile_issues_using_jql_post: search_issues_post
+      - server: {url: "https://your-site.atlassian.net"}
+      - group: {by: tag}
+      - headers: {addAttachment: {X-Atlassian-Token: no-check}}
+      - auth: {schemes: {basic: basic}}
+  - name: agile
+    type: openapi
+    path: contracts/jira-software.json
+    upstream: https://dac-static.atlassian.com/cloud/jira/software/swagger.v3.json
+    shape:
+      - select: {include: ["/rest/agile/1.0/*"]}
+      - server: {url: "https://your-site.atlassian.net"}
+      - group: {by: tag}
+      - auth: {schemes: {basic: basic}}
+  - name: service-desk
+    type: openapi
+    path: contracts/jira-service-management.json
+    upstream: https://dac-static.atlassian.com/cloud/jira/service-desk/swagger.v3.json
+    options: {strict: false}   # the contract reuses seven operationIds on two paths each
+    shape:
+      - select: {include: ["/rest/servicedeskapi/*"]}
+      - rename:   # the contract reuses these operationIds; the copies get readable names
+          operations:
+            post_rest_servicedeskapi_customer_skip_permission_check: create_customer_skip_permission_check
+            post_rest_servicedeskapi_servicedesk_by_service_desk_id_customer_skip_permission_check: add_customers_skip_permission_check
+            get_rest_servicedeskapi_servicedesk_by_service_desk_id_knowledgebase_article: get_service_desk_articles
+            get_rest_servicedeskapi_servicedesk_by_service_desk_id_organization: get_service_desk_organizations
+            get_rest_servicedeskapi_servicedesk_by_service_desk_id_requesttype_by_request_type_id_property: get_request_type_properties_keys
+            get_rest_servicedeskapi_servicedesk_by_service_desk_id_requesttype_by_request_type_id_property_by_property_key: get_request_type_property
+            put_rest_servicedeskapi_servicedesk_by_service_desk_id_requesttype_by_request_type_id_property_by_property_key: set_request_type_property
+            delete_rest_servicedeskapi_servicedesk_by_service_desk_id_requesttype_by_request_type_id_property_by_property_key: delete_request_type_property
+      - server: {url: "https://your-site.atlassian.net"}
+      - group: {by: tag}
+      - auth: {schemes: {basic: basic}}
+  - name: confluence
+    type: openapi
+    path: contracts/confluence-v2.json
+    upstream: https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json
+    shape:
+      - server: {url: "https://your-site.atlassian.net", prefix: /wiki/api/v2}
+      - group: {by: tag}
+      - auth: {schemes: {basic: basic}}
+  - name: confluence-v1
+    namespace: confluence
+    type: openapi
+    path: contracts/confluence-v1.json
+    upstream: https://dac-static.atlassian.com/cloud/confluence/swagger.v3.json
+    shape:
+      - select: {include: ["/wiki/rest/api/search*"]}
+      - server: {url: "https://your-site.atlassian.net"}
+      - group: {by: tag}
+      - auth: {schemes: {basic: basic}}
+  - name: teams
+    type: openapi
+    path: contracts/teams.json
+    upstream: https://dac-static.atlassian.com/platform/teams/swagger-public-api-v1.v3.json
+    shape:
+      # Documented on api.atlassian.com with service auth; sites serve it at /gateway/api.
+      - server: {url: "https://your-site.atlassian.net", prefix: /gateway/api}
+      - group: {operations: {"*": teams, "*_members": members, "*external*": external}}
+      - auth: {schemes: {basic: basic}}
+shape:
+  - auth: {schemes: {session: {custom: "Browser sign-in"}}, alternative: true}
+cli:
+  env_prefix: ATLASSIAN
+  previous_programs: [codapact-jira, codapact-confluence]
+  extensions: ["codapact_atlassian._docformat:extension"]
+  skill: {path: skills/codapact-atlassian}
+  auth:
+    basic:
+      check: get_current_user
+      labels: {username: Atlassian email, secret: API token}   # not the account password
+      docs: >-
+        Use your Atlassian account email as the username and an API token as the password
+        (create one at https://id.atlassian.com/manage-profile/security/api-tokens).
+    session:
+      check: get_current_user
+      docs: >-
+        For sites where API tokens are disabled: signs in through a browser window and
+        sends the session cookies.
+      browser:
+        login_url: "{base_url}/jira"
+        cookies: [tenant.session.token]
+        headers: {X-Atlassian-Token: no-check}
+        signin_hosts: ["id.atlassian.com", "*.okta.com"]
+        # Atlassian's sign-in edge refuses passwords typed by automation (see README), so
+        # the person always types it in the window; renewal reuses the session headlessly.
+        password_entry: person
+  default_persona: jira
+  personas:
+    jira:
+      description: Everyday Jira work - issues, comments, JQL search, transitions, worklogs, attachments, links, filters
+      include:
+        - {namespace: jira.issues}
+        - {namespace: jira.issue_comments}
+        - {namespace: jira.issue_search}
+        - {namespace: jira.issue_attachments}
+        - {namespace: jira.issue_links}
+        - {namespace: jira.issue_remote_links}
+        - {namespace: jira.issue_watchers}
+        - {namespace: jira.issue_votes}
+        - {namespace: jira.issue_worklogs}
+        - {namespace: jira.jql}
+        - {namespace: jira.labels}
+        - {namespace: jira.myself}
+        - {namespace: jira.filters}
+        - {namespace: jira.user_search}
+        - {namespace: jira.projects, read_only: true}
+        - {namespace: jira.project_components, read_only: true}
+        - {namespace: jira.project_versions, read_only: true}
+        - {namespace: jira.issue_types, read_only: true}
+        - {namespace: jira.issue_link_types, read_only: true}
+        - {namespace: jira.issue_priorities, read_only: true}
+        - {namespace: jira.issue_resolutions, read_only: true}
+        - {namespace: jira.issue_fields, read_only: true}
+        - {namespace: jira.status, read_only: true}
+        - {namespace: jira.users, read_only: true}
+    agile:
+      description: Jira Software boards, sprints, backlogs and epics
+      include: [{namespace: "agile.*"}]
+    service-desk:
+      description: Jira Service Management requests, queues, customers, organizations and knowledge base
+      include: [{namespace: "service_desk.*"}, {namespace: service_desk}]
+    confluence:
+      description: Confluence pages, blog posts, spaces, comments, attachments, labels and CQL search
+      include: [{namespace: "confluence.*"}]
+      exclude:
+        - {namespace: confluence.admin_key}
+        - {namespace: confluence.classification_level}
+        - {namespace: confluence.data_policies}
+        - {namespace: confluence.redactions}
+        - {namespace: confluence.space_permission_transition}
+        - {namespace: confluence.app_properties}
+    jira-admin:
+      description: Jira site and project administration - schemes, workflows, fields, screens, permissions
+      include: [{namespace: "jira.*"}]
+    teams:
+      description: Atlassian Teams - teams and their members in your organization
+      include: [{namespace: "teams.*"}]
+readme:
+  name: Atlassian Cloud
+  docs: https://developer.atlassian.com/cloud/
+  repository: mikejhill/codapact-atlassian
+  examples:
+    - "personas"
+    - "jira issues get --issue-id-or-key PROJ-1 --query fields.description"
+    - "jira issue-search search-issues --jql 'project = PROJ ORDER BY created DESC' --fields summary,status"
+    - "jira issue-comments add-comment --issue-id-or-key PROJ-1 --markdown 'Deployed :white_check_mark:'"
+    - "--persona agile agile board list-all-boards"
+    - "--persona confluence confluence page get --id 123456"
+  sections:
+    - title: Personas
+      body: |
+        One CLI covers Jira, Jira Software (Agile), Jira Service Management, Confluence and
+        Teams: about a thousand commands. A persona shows the ones for one kind of work and
+        hides the rest from help, `describe` and completion. Hidden commands still run.
+
+        | Persona | Shows |
+        | --- | --- |
+        | `jira` (default) | Everyday issue work: issues, comments, JQL search, transitions, worklogs, attachments, links, filters, read-only project and field lookups |
+        | `agile` | Boards, sprints, backlogs, epics |
+        | `service-desk` | Service Management requests, queues, customers, organizations, knowledge base |
+        | `confluence` | Pages, blog posts, spaces, comments, attachments, labels, CQL search |
+        | `jira-admin` | All of the Jira platform API, administration included |
+        | `teams` | Atlassian Teams and their members |
+        | `all` | Every command |
+
+        Choose with `--persona NAME[,NAME]` (for example `--persona jira,agile`),
+        `ATLASSIAN_PERSONA`, or `"persona"` in the settings file. `codapact-atlassian personas`
+        lists them with their command counts.
+    - title: Markdown
+      body: |
+        Rich text is Markdown both ways. Jira issue descriptions, comments and worklogs, and
+        Confluence page, blog post and comment bodies, take `--markdown TEXT|@file|@-`; every
+        ADF document in a response comes back as Markdown. `--doc-format adf` (or
+        `ATLASSIAN_DOC_FORMAT=adf`) keeps raw ADF. The dialect (panels, status lozenges,
+        mentions, emoji, Confluence macros) is documented by `uvx adflux syntax`.
+    - title: Sign-in
+      body: |
+        Set `--base-url` (or `ATLASSIAN_BASE_URL`) to your site, for example
+        `https://your-site.atlassian.net`. One sign-in covers every product on the site:
+
+        - **API token (preferred):** `codapact-atlassian auth login --scheme basic` with your
+          Atlassian email and a token from
+          https://id.atlassian.com/manage-profile/security/api-tokens.
+        - **Browser sign-in, where API tokens are disabled:** `codapact-atlassian auth login
+          --scheme session` opens a window. The CLI fills in your email; you type your
+          password and any second factor yourself. Needs Chrome, Edge or
+          `playwright install chromium`.
+
+        Logins saved by `codapact-jira` or `codapact-confluence` keep working.
+    - title: Coming from codapact-jira or codapact-confluence
+      body: |
+        Commands gain one word naming the product: `codapact-jira issues get` is now
+        `codapact-atlassian jira issues get`, and `codapact-confluence page get` is
+        `codapact-atlassian confluence page get`. Saved logins, profiles and the settings file
+        carry over.
+targets:
+  - {name: python, output: gen/python, options: {package: codapact_atlassian, distribution: codapact-atlassian, include: {_docformat.py: handlers/docformat.py}}}
+  - {name: python-cli, output: gen/python}
+  - {name: python-readme, output: .}
