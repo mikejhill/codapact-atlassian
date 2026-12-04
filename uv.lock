@@ -79,16 +79,16 @@ wheels = [
 
 [[package]]
 name = "codapact"
-version = "0.21.0"
+version = "0.21.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "graphql-core" },
     { name = "pyyaml" },
     { name = "truststore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d5/d4/706024254c8d51818913b315e750cc0f3c03efb4936fcd08f253dff7adfd/codapact-0.21.0.tar.gz", hash = "sha256:9fe2bb2d5656718b3d6a42382ef46d51d8b8e5910d8c53b3d502ec4a75a4d94b", size = 725356, upload-time = "2026-12-04T09:27:19.783Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/52/224c6d97339e02bee65da2016cb45588f4fdea1ebf6eb5b73b8b8c43266c/codapact-0.21.1.tar.gz", hash = "sha256:ddda689a1dc9d2de4bf2bdcdfb2bcbeff87654868fb4fdf0f66aef79fbc4cee4", size = 726112, upload-time = "2026-12-04T10:50:49.454Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/13/f46e42a07c3f7c580b5a0d40be4e07d7bc1fdac097d6169d5bc08143d953/codapact-0.21.0-py3-none-any.whl", hash = "sha256:dd6c55604cf476beca45bb1dd207ba0d4196b5df3572e2d10a1f52c69e061c4f", size = 287536, upload-time = "2026-12-04T09:27:18.081Z" },
+    { url = "https://files.pythonhosted.org/packages/0f/48/cb0c4af431db66ba82cd0d00fd69105112f33ae2584f808d5a45c9861c8b/codapact-0.21.1-py3-none-any.whl", hash = "sha256:a9f3c49c5252bcfc426cd16d42e4fdfcf5ee3f2d56575f1d1b32d25689cd47d4", size = 287731, upload-time = "2026-12-04T10:50:47.701Z" },
 ]
 
 [package.optional-dependencies]
@@ -117,12 +117,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "adflux", specifier = ">=0.4.0,<0.5" },
-    { name = "codapact", extras = ["keyring", "browser"], specifier = ">=0.21.0,<0.22" },
+    { name = "codapact", extras = ["keyring", "browser"], specifier = ">=0.21.1,<0.22" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "codapact", extras = ["keyring", "browser"], specifier = "==0.21.0" },
+    { name = "codapact", extras = ["keyring", "browser"], specifier = "==0.21.1" },
     { name = "pytest", specifier = ">=8" },
 ]
 
