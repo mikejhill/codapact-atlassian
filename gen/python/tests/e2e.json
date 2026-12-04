@@ -1616,7 +1616,7 @@
         "comment",
         "update-footer",
         "1",
-        "--arg-version",
+        "--version",
         "{}"
       ]
     },
@@ -1703,7 +1703,7 @@
         "comment",
         "update-inline",
         "1",
-        "--arg-version",
+        "--version",
         "{}"
       ]
     },
@@ -5536,7 +5536,7 @@
         "jira",
         "group-and-user-picker",
         "find-users-and-groups",
-        "--arg-query",
+        "--query",
         "sample"
       ]
     },
@@ -12424,7 +12424,7 @@
         "jira",
         "user-search",
         "find-users-for-picker",
-        "--arg-query",
+        "--query",
         "sample"
       ]
     },
@@ -12452,7 +12452,7 @@
         "jira",
         "user-search",
         "find-users-by-query",
-        "--arg-query",
+        "--query",
         "sample"
       ]
     },
@@ -12467,7 +12467,7 @@
         "jira",
         "user-search",
         "find-user-keys-by-query",
-        "--arg-query",
+        "--query",
         "sample"
       ]
     },
@@ -13066,7 +13066,7 @@
         "sample",
         "--name",
         "sample",
-        "--arg-version",
+        "--version",
         "{}"
       ]
     },
@@ -13398,7 +13398,7 @@
         "jira",
         "workflows",
         "read-from-history",
-        "--arg-version",
+        "--version",
         "1"
       ]
     },
@@ -13755,7 +13755,7 @@
         "service-desk",
         "knowledgebase",
         "list-articles",
-        "--arg-query",
+        "--query",
         "sample",
         "--highlight"
       ]
@@ -14539,7 +14539,7 @@
         "servicedesk",
         "list-service-desk-articles",
         "sample",
-        "--arg-query",
+        "--query",
         "sample"
       ]
     },

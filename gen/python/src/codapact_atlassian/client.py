@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import builtins
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from functools import cache
 from importlib.resources import files
 from os import PathLike
@@ -60,7 +60,7 @@ class _AgileBoardResource:
     def __init__(self, runtime: RuntimeClient) -> None:
         self._runtime = runtime
 
-    def list_all_boards(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, type_: builtins.dict[str, Any] | Unset = UNSET, name: str | Unset = UNSET, project_key_or_id: str | Unset = UNSET, account_id_location: str | Unset = UNSET, project_location: str | Unset = UNSET, include_private: bool | Unset = UNSET, negate_location_filtering: bool | Unset = UNSET, order_by: _t.GetAllBoardsOrderBy | Unset = UNSET, expand: str | Unset = UNSET, project_type_location: builtins.list[str] | Unset = UNSET, filter_id: int | Unset = UNSET) -> _t.GetAllBoardsResponse:
+    def list_all_boards(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, type_: str | Unset = UNSET, name: str | Unset = UNSET, project_key_or_id: str | Unset = UNSET, account_id_location: str | Unset = UNSET, project_location: str | Unset = UNSET, include_private: bool | Unset = UNSET, negate_location_filtering: bool | Unset = UNSET, order_by: _t.GetAllBoardsOrderBy | Unset = UNSET, expand: str | Unset = UNSET, project_type_location: builtins.list[str] | Unset = UNSET, filter_id: int | Unset = UNSET) -> _t.GetAllBoardsResponse:
         """
         Get all boards
 
@@ -71,6 +71,10 @@ class _AgileBoardResource:
          *  `read:board-scope:jira-software`, `read:project:jira`
         """
         return cast('_t.GetAllBoardsResponse', self._runtime.call('get_all_boards', call_args({'start_at': start_at, 'max_results': max_results, 'type': type_, 'name': name, 'project_key_or_id': project_key_or_id, 'account_id_location': account_id_location, 'project_location': project_location, 'include_private': include_private, 'negate_location_filtering': negate_location_filtering, 'order_by': order_by, 'expand': expand, 'project_type_location': project_type_location, 'filter_id': filter_id})))
+
+    def list_all_boards_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, type_: str | Unset = UNSET, name: str | Unset = UNSET, project_key_or_id: str | Unset = UNSET, account_id_location: str | Unset = UNSET, project_location: str | Unset = UNSET, include_private: bool | Unset = UNSET, negate_location_filtering: bool | Unset = UNSET, order_by: _t.GetAllBoardsOrderBy | Unset = UNSET, expand: str | Unset = UNSET, project_type_location: builtins.list[str] | Unset = UNSET, filter_id: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetAllBoardsResponseValuesItem]:
+        """Iterate every item across pages of ``list_all_boards``."""
+        return cast("Iterator[_t.GetAllBoardsResponseValuesItem]", self._runtime.paginate('get_all_boards', call_args({'start_at': start_at, 'max_results': max_results, 'type': type_, 'name': name, 'project_key_or_id': project_key_or_id, 'account_id_location': account_id_location, 'project_location': project_location, 'include_private': include_private, 'negate_location_filtering': negate_location_filtering, 'order_by': order_by, 'expand': expand, 'project_type_location': project_type_location, 'filter_id': filter_id}), max_items=max_items))
 
     def create(self, *, filter_id: int | Unset = UNSET, location: _t.CreateBoardBodyLocation | Unset = UNSET, name: str | Unset = UNSET, type_: _t.CreateBoardBodyType | Unset = UNSET) -> _t.CreateBoardResponse:
         """
@@ -99,6 +103,10 @@ class _AgileBoardResource:
         """
         return cast('_t.GetBoardByFilterIdResponse', self._runtime.call('get_board_by_filter_id', call_args({'start_at': start_at, 'max_results': max_results, 'filter_id': filter_id})))
 
+    def get_by_filter_id_iter(self, *, filter_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetBoardByFilterIdResponseValuesItem]:
+        """Iterate every item across pages of ``get_by_filter_id``."""
+        return cast("Iterator[_t.GetBoardByFilterIdResponseValuesItem]", self._runtime.paginate('get_board_by_filter_id', call_args({'start_at': start_at, 'max_results': max_results, 'filter_id': filter_id}), max_items=max_items))
+
     def get(self, *, board_id: int) -> _t.GetBoardResponse:
         """
         Get board
@@ -125,6 +133,10 @@ class _AgileBoardResource:
         """
         return cast('_t.SearchResults', self._runtime.call('get_issues_for_backlog', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
 
+    def get_issues_for_backlog_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for_backlog``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_for_backlog', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
+
     def get_configuration(self, *, board_id: int) -> _t.GetConfigurationResponse:
         """
         Get configuration
@@ -142,15 +154,19 @@ class _AgileBoardResource:
         """
         return cast('_t.GetConfigurationResponse', self._runtime.call('agile_get_configuration', call_args({'board_id': board_id})))
 
-    def list_epics(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, done: str | Unset = UNSET) -> Any:
+    def list_epics(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, done: str | Unset = UNSET) -> _t.AgilePage:
         """
         Get epics
 
         Returns all epics from the board, for the given board ID. This only includes epics that the user has permission to view. Note, if the user does not have permission to view the board, no epics will be returned at all.
         """
-        return cast('Any', self._runtime.call('get_epics', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'done': done})))
+        return cast('_t.AgilePage', self._runtime.call('get_epics', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'done': done})))
 
-    def get_issues_without_epic_for(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def list_epics_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, done: str | Unset = UNSET, max_items: int | None = None) -> Iterator[builtins.dict[str, Any]]:
+        """Iterate every item across pages of ``list_epics``."""
+        return cast("Iterator[builtins.dict[str, Any]]", self._runtime.paginate('get_epics', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'done': done}), max_items=max_items))
+
+    def get_issues_without_epic_for(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get issues without epic for board
 
@@ -158,9 +174,13 @@ class _AgileBoardResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_issues_without_epic_for_board', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_issues_without_epic_for_board', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
 
-    def get_issues_for_epic(self, *, board_id: int, epic_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def get_issues_without_epic_for_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_without_epic_for``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_without_epic_for_board', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
+
+    def get_issues_for_epic(self, *, board_id: int, epic_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get board issues for epic
 
@@ -168,7 +188,11 @@ class _AgileBoardResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_board_issues_for_epic', call_args({'board_id': board_id, 'epic_id': epic_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_board_issues_for_epic', call_args({'board_id': board_id, 'epic_id': epic_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+
+    def get_issues_for_epic_iter(self, *, board_id: int, epic_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for_epic``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_board_issues_for_epic', call_args({'board_id': board_id, 'epic_id': epic_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
 
     def get_features_for(self, *, board_id: int) -> _t.GetFeaturesForBoardResponse:
         """Get features for board"""
@@ -188,6 +212,10 @@ class _AgileBoardResource:
         """
         return cast('_t.SearchResults', self._runtime.call('get_issues_for_board', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
 
+    def get_issues_for_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_for_board', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
+
     def move(self, *, board_id: int, issues: builtins.list[str] | Unset = UNSET, rank_after_issue: str | Unset = UNSET, rank_before_issue: str | Unset = UNSET, rank_custom_field_id: int | Unset = UNSET) -> _t.MoveIssuesToBoardResponse:
         """
         Move issues to board
@@ -197,7 +225,7 @@ class _AgileBoardResource:
         """
         return cast('_t.MoveIssuesToBoardResponse', self._runtime.call('move_issues_to_board', call_args({'board_id': board_id}, {'body': {'issues': issues, 'rank_after_issue': rank_after_issue, 'rank_before_issue': rank_before_issue, 'rank_custom_field_id': rank_custom_field_id}})))
 
-    def list_projects(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> Any:
+    def list_projects(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.AgilePage:
         """
         Get projects
 
@@ -209,7 +237,11 @@ class _AgileBoardResource:
 
         An issue belongs to the board if its status is mapped to the board's column. Epic issues do not belongs to the scrum boards.
         """
-        return cast('Any', self._runtime.call('get_projects', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results})))
+        return cast('_t.AgilePage', self._runtime.call('get_projects', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def list_projects_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[builtins.dict[str, Any]]:
+        """Iterate every item across pages of ``list_projects``."""
+        return cast("Iterator[builtins.dict[str, Any]]", self._runtime.paginate('get_projects', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def get_projects_full(self, *, board_id: int) -> None:
         """
@@ -265,6 +297,10 @@ class _AgileBoardResource:
         """
         return cast('_t.GetAllQuickFiltersResponse', self._runtime.call('get_all_quick_filters', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_all_quick_filters_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetAllQuickFiltersResponseValuesItem]:
+        """Iterate every item across pages of ``list_all_quick_filters``."""
+        return cast("Iterator[_t.GetAllQuickFiltersResponseValuesItem]", self._runtime.paginate('get_all_quick_filters', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def get_quick_filter(self, *, board_id: int, quick_filter_id: int) -> _t.GetQuickFilterResponse:
         """
         Get quick filter
@@ -277,15 +313,19 @@ class _AgileBoardResource:
         """Get reports for board"""
         return cast('_t.GetReportsForBoardResponse', self._runtime.call('get_reports_for_board', call_args({'board_id': board_id})))
 
-    def list_all_sprints(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, state: builtins.dict[str, Any] | Unset = UNSET) -> Any:
+    def list_all_sprints(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, state: str | Unset = UNSET) -> _t.AgilePage:
         """
         Get all sprints
 
         Returns all sprints from a board, for a given board ID. This only includes sprints that the user has permission to view.
         """
-        return cast('Any', self._runtime.call('get_all_sprints', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'state': state})))
+        return cast('_t.AgilePage', self._runtime.call('get_all_sprints', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'state': state})))
 
-    def get_issues_for_sprint(self, *, board_id: int, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def list_all_sprints_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, state: str | Unset = UNSET, max_items: int | None = None) -> Iterator[builtins.dict[str, Any]]:
+        """Iterate every item across pages of ``list_all_sprints``."""
+        return cast("Iterator[builtins.dict[str, Any]]", self._runtime.paginate('get_all_sprints', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'state': state}), max_items=max_items))
+
+    def get_issues_for_sprint(self, *, board_id: int, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get board issues for sprint
 
@@ -293,15 +333,23 @@ class _AgileBoardResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_board_issues_for_sprint', call_args({'board_id': board_id, 'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_board_issues_for_sprint', call_args({'board_id': board_id, 'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
 
-    def list_all_versions(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, released: str | Unset = UNSET) -> Any:
+    def get_issues_for_sprint_iter(self, *, board_id: int, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for_sprint``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_board_issues_for_sprint', call_args({'board_id': board_id, 'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
+
+    def list_all_versions(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, released: str | Unset = UNSET) -> _t.AgilePage:
         """
         Get all versions
 
         Returns all versions from a board, for a given board ID. This only includes versions that the user has permission to view. Note, if the user does not have permission to view the board, no versions will be returned at all. Returned versions are ordered by the name of the project from which they belong and then by sequence defined by user.
         """
-        return cast('Any', self._runtime.call('get_all_versions', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'released': released})))
+        return cast('_t.AgilePage', self._runtime.call('get_all_versions', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'released': released})))
+
+    def list_all_versions_iter(self, *, board_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, released: str | Unset = UNSET, max_items: int | None = None) -> Iterator[builtins.dict[str, Any]]:
+        """Iterate every item across pages of ``list_all_versions``."""
+        return cast("Iterator[builtins.dict[str, Any]]", self._runtime.paginate('get_all_versions', call_args({'board_id': board_id, 'start_at': start_at, 'max_results': max_results, 'released': released}), max_items=max_items))
 
 class _AgileEpicResource:
     """Operations under ``agile.epic``."""
@@ -309,7 +357,7 @@ class _AgileEpicResource:
     def __init__(self, runtime: RuntimeClient) -> None:
         self._runtime = runtime
 
-    def get_issues_without(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def get_issues_without(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get issues without epic
 
@@ -317,7 +365,11 @@ class _AgileEpicResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_issues_without_epic', call_args({'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_issues_without_epic', call_args({'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+
+    def get_issues_without_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_without``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_without_epic', call_args({'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
 
     def remove(self, *, issues: builtins.list[str] | Unset = UNSET) -> None:
         """
@@ -343,7 +395,7 @@ class _AgileEpicResource:
         """
         return cast('Any', self._runtime.call('partially_update_epic', call_args({'epic_id_or_key': epic_id_or_key}, {'body': {'color': color, 'done': done, 'name': name, 'summary': summary}})))
 
-    def get_issues_for(self, *, epic_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def get_issues_for(self, *, epic_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get issues for epic
 
@@ -351,7 +403,11 @@ class _AgileEpicResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_issues_for_epic', call_args({'epic_id_or_key': epic_id_or_key, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_issues_for_epic', call_args({'epic_id_or_key': epic_id_or_key, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+
+    def get_issues_for_iter(self, *, epic_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_for_epic', call_args({'epic_id_or_key': epic_id_or_key, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
 
     def move(self, *, epic_id_or_key: str, issues: builtins.list[str] | Unset = UNSET) -> None:
         """
@@ -489,7 +545,7 @@ class _AgileSprintResource:
         """
         self._runtime.call('delete_sprint', call_args({'sprint_id': sprint_id}))
 
-    def get_issues_for(self, *, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> Any:
+    def get_issues_for(self, *, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET) -> _t.SearchResults:
         """
         Get issues for sprint
 
@@ -497,7 +553,11 @@ class _AgileSprintResource:
 
         Deprecated.
         """
-        return cast('Any', self._runtime.call('get_issues_for_sprint', call_args({'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+        return cast('_t.SearchResults', self._runtime.call('get_issues_for_sprint', call_args({'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand})))
+
+    def get_issues_for_iter(self, *, sprint_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, jql: str | Unset = UNSET, validate_query: bool | Unset = UNSET, fields: builtins.list[builtins.dict[str, Any]] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AgileIssueBean]:
+        """Iterate every item across pages of ``get_issues_for``."""
+        return cast("Iterator[_t.AgileIssueBean]", self._runtime.paginate('get_issues_for_sprint', call_args({'sprint_id': sprint_id, 'start_at': start_at, 'max_results': max_results, 'jql': jql, 'validate_query': validate_query, 'fields': fields, 'expand': expand}), max_items=max_items))
 
     def move_issues_to_and_rank(self, *, sprint_id: int, issues: builtins.list[str] | Unset = UNSET, rank_after_issue: str | Unset = UNSET, rank_before_issue: str | Unset = UNSET, rank_custom_field_id: int | Unset = UNSET) -> None:
         """
@@ -4468,6 +4528,10 @@ class _JiraDashboardsResource:
         """
         return cast('_t.PageBeanDashboard', self._runtime.call('get_dashboards_paginated', call_args({'dashboard_name': dashboard_name, 'account_id': account_id, 'owner': owner, 'groupname': groupname, 'group_id': group_id, 'project_id': project_id, 'order_by': order_by, 'start_at': start_at, 'max_results': max_results, 'status': status, 'expand': expand})))
 
+    def get_paginated_iter(self, *, dashboard_name: str | Unset = UNSET, account_id: str | Unset = UNSET, owner: str | Unset = UNSET, groupname: str | Unset = UNSET, group_id: str | Unset = UNSET, project_id: int | Unset = UNSET, order_by: _t.GetDashboardsPaginatedOrderBy | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, status: _t.GetDashboardsPaginatedStatus | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Dashboard]:
+        """Iterate every item across pages of ``get_paginated``."""
+        return cast("Iterator[_t.Dashboard]", self._runtime.paginate('get_dashboards_paginated', call_args({'dashboard_name': dashboard_name, 'account_id': account_id, 'owner': owner, 'groupname': groupname, 'group_id': group_id, 'project_id': project_id, 'order_by': order_by, 'start_at': start_at, 'max_results': max_results, 'status': status, 'expand': expand}), max_items=max_items))
+
     def list_all_gadgets(self, *, dashboard_id: int, module_key: builtins.list[str] | Unset = UNSET, uri: builtins.list[str] | Unset = UNSET, gadget_id: builtins.list[int] | Unset = UNSET) -> _t.DashboardGadgetResponse:
         """
         Get gadgets
@@ -4654,6 +4718,10 @@ class _JiraFieldSchemesResource:
         """
         return cast('_t.PageBean2GetFieldAssociationSchemeResponse', self._runtime.call('get_field_association_schemes', call_args({'project_id': project_id, 'query': query, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_field_association_schemes_iter(self, *, project_id: builtins.list[int] | Unset = UNSET, query: str | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetFieldAssociationSchemeResponse]:
+        """Iterate every item across pages of ``list_field_association_schemes``."""
+        return cast("Iterator[_t.GetFieldAssociationSchemeResponse]", self._runtime.paginate('get_field_association_schemes', call_args({'project_id': project_id, 'query': query, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def create_field_association_scheme(self, *, name: str, description: str | Unset = UNSET) -> _t.CreateFieldAssociationSchemeResponse:
         """
         Create field scheme
@@ -4724,6 +4792,10 @@ class _JiraFieldSchemesResource:
         """
         return cast('_t.PageBean2GetProjectsWithFieldSchemesResponse', self._runtime.call('get_projects_with_field_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id})))
 
+    def list_iter(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetProjectsWithFieldSchemesResponse]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.GetProjectsWithFieldSchemesResponse]", self._runtime.paginate('get_projects_with_field_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id}), max_items=max_items))
+
     def associate_projects_to_field_association_schemes(self, *, body: builtins.dict[str, _t.FieldSchemeToProjectsRequest]) -> _t.FieldSchemeToProjectsResponse:
         """
         Associate projects to field schemes
@@ -4784,6 +4856,10 @@ class _JiraFieldSchemesResource:
         """
         return cast('_t.PageBean2FieldAssociationSchemeFieldSearchResult', self._runtime.call('search_field_association_scheme_fields', call_args({'start_at': start_at, 'max_results': max_results, 'field_id': field_id, 'id': id})))
 
+    def search_field_association_scheme_fields_iter(self, *, id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, field_id: builtins.list[str] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldAssociationSchemeFieldSearchResult]:
+        """Iterate every item across pages of ``search_field_association_scheme_fields``."""
+        return cast("Iterator[_t.FieldAssociationSchemeFieldSearchResult]", self._runtime.paginate('search_field_association_scheme_fields', call_args({'start_at': start_at, 'max_results': max_results, 'field_id': field_id, 'id': id}), max_items=max_items))
+
     def list_field_association_scheme_item_parameters(self, *, id: int, field_id: str) -> _t.GetFieldAssociationParametersResponse:
         """
         Get field parameters
@@ -4803,6 +4879,10 @@ class _JiraFieldSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBean2FieldAssociationSchemeProjectSearchResult', self._runtime.call('search_field_association_scheme_projects', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'query': query, 'id': id})))
+
+    def search_field_association_scheme_projects_iter(self, *, id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, project_id: builtins.list[int] | Unset = UNSET, query: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldAssociationSchemeProjectSearchResult]:
+        """Iterate every item across pages of ``search_field_association_scheme_projects``."""
+        return cast("Iterator[_t.FieldAssociationSchemeProjectSearchResult]", self._runtime.paginate('search_field_association_scheme_projects', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'query': query, 'id': id}), max_items=max_items))
 
 class _JiraFilterSharingResource:
     """Operations under ``jira.filter_sharing``."""
@@ -4962,6 +5042,10 @@ class _JiraFiltersResource:
          *  filters shared with the public.
         """
         return cast('_t.PageBeanFilterDetails', self._runtime.call('get_filters_paginated', call_args({'filter_name': filter_name, 'account_id': account_id, 'owner': owner, 'groupname': groupname, 'group_id': group_id, 'project_id': project_id, 'id': id, 'order_by': order_by, 'start_at': start_at, 'max_results': max_results, 'expand': expand, 'override_share_permissions': override_share_permissions, 'is_substring_match': is_substring_match})))
+
+    def get_paginated_iter(self, *, filter_name: str | Unset = UNSET, account_id: str | Unset = UNSET, owner: str | Unset = UNSET, groupname: str | Unset = UNSET, group_id: str | Unset = UNSET, project_id: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, order_by: _t.GetFiltersPaginatedOrderBy | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, expand: str | Unset = UNSET, override_share_permissions: bool | Unset = UNSET, is_substring_match: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FilterDetails]:
+        """Iterate every item across pages of ``get_paginated``."""
+        return cast("Iterator[_t.FilterDetails]", self._runtime.paginate('get_filters_paginated', call_args({'filter_name': filter_name, 'account_id': account_id, 'owner': owner, 'groupname': groupname, 'group_id': group_id, 'project_id': project_id, 'id': id, 'order_by': order_by, 'start_at': start_at, 'max_results': max_results, 'expand': expand, 'override_share_permissions': override_share_permissions, 'is_substring_match': is_substring_match}), max_items=max_items))
 
     def get(self, *, id: int, expand: str | Unset = UNSET, override_share_permissions: bool | Unset = UNSET) -> _t.Filter:
         """
@@ -5178,6 +5262,10 @@ class _JiraGroupsResource:
         """
         return cast('_t.PageBeanGroupDetails', self._runtime.call('bulk_get_groups', call_args({'start_at': start_at, 'max_results': max_results, 'group_id': group_id, 'group_name': group_name, 'access_type': access_type, 'application_key': application_key})))
 
+    def bulk_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, group_id: builtins.list[str] | Unset = UNSET, group_name: builtins.list[str] | Unset = UNSET, access_type: str | Unset = UNSET, application_key: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GroupDetails]:
+        """Iterate every item across pages of ``bulk``."""
+        return cast("Iterator[_t.GroupDetails]", self._runtime.paginate('bulk_get_groups', call_args({'start_at': start_at, 'max_results': max_results, 'group_id': group_id, 'group_name': group_name, 'access_type': access_type, 'application_key': application_key}), max_items=max_items))
+
     def get_users_from(self, *, groupname: str | Unset = UNSET, group_id: str | Unset = UNSET, include_inactive_users: bool | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanUserDetails:
         """
         Get users from group
@@ -5192,6 +5280,10 @@ class _JiraGroupsResource:
          *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanUserDetails', self._runtime.call('get_users_from_group', call_args({'groupname': groupname, 'group_id': group_id, 'include_inactive_users': include_inactive_users, 'start_at': start_at, 'max_results': max_results})))
+
+    def get_users_from_iter(self, *, groupname: str | Unset = UNSET, group_id: str | Unset = UNSET, include_inactive_users: bool | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraUserDetails]:
+        """Iterate every item across pages of ``get_users_from``."""
+        return cast("Iterator[_t.JiraUserDetails]", self._runtime.paginate('get_users_from_group', call_args({'groupname': groupname, 'group_id': group_id, 'include_inactive_users': include_inactive_users, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def add(self, *, groupname: str | Unset = UNSET, group_id: str | Unset = UNSET, account_id: str | Unset = UNSET, name: str | Unset = UNSET) -> _t.JiraGroup:
         """
@@ -5936,6 +6028,10 @@ class _JiraIssueCustomFieldConfigurationAppsResource:
         """
         return cast('_t.PageBeanContextualConfiguration', self._runtime.call('get_custom_field_configuration', call_args({'field_id_or_key': field_id_or_key, 'id': id, 'field_context_id': field_context_id, 'issue_id': issue_id, 'project_key_or_id': project_key_or_id, 'issue_type_id': issue_type_id, 'start_at': start_at, 'max_results': max_results})))
 
+    def get_custom_field_configuration_iter(self, *, field_id_or_key: str, id: builtins.list[int] | Unset = UNSET, field_context_id: builtins.list[int] | Unset = UNSET, issue_id: int | Unset = UNSET, project_key_or_id: str | Unset = UNSET, issue_type_id: str | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContextualConfiguration]:
+        """Iterate every item across pages of ``get_custom_field_configuration``."""
+        return cast("Iterator[_t.ContextualConfiguration]", self._runtime.paginate('get_custom_field_configuration', call_args({'field_id_or_key': field_id_or_key, 'id': id, 'field_context_id': field_context_id, 'issue_id': issue_id, 'project_key_or_id': project_key_or_id, 'issue_type_id': issue_type_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def update_custom_field_configuration(self, *, field_id_or_key: str, configurations: builtins.list[_t.ContextualConfiguration]) -> Any:
         """
         Update custom field configurations
@@ -5966,6 +6062,10 @@ class _JiraIssueCustomFieldContextsResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). *Edit Workflow* [edit workflow permission](https://support.atlassian.com/jira-cloud-administration/docs/permissions-for-company-managed-projects/#Edit-Workflows)
         """
         return cast('_t.PageBeanCustomFieldContext', self._runtime.call('get_contexts_for_field', call_args({'field_id': field_id, 'is_any_issue_type': is_any_issue_type, 'is_global_context': is_global_context, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def get_contexts_for_field_iter(self, *, field_id: str, is_any_issue_type: bool | Unset = UNSET, is_global_context: bool | Unset = UNSET, context_id: builtins.list[int] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomFieldContext]:
+        """Iterate every item across pages of ``get_contexts_for_field``."""
+        return cast("Iterator[_t.CustomFieldContext]", self._runtime.paginate('get_contexts_for_field', call_args({'field_id': field_id, 'is_any_issue_type': is_any_issue_type, 'is_global_context': is_global_context, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def create_custom_field_context(self, *, field_id: str, name: str, description: str | Unset = UNSET, id: str | Unset = UNSET, issue_type_ids: builtins.list[str] | Unset = UNSET, project_ids: builtins.list[str] | Unset = UNSET) -> _t.CreateCustomFieldContext:
         """
@@ -6025,6 +6125,10 @@ class _JiraIssueCustomFieldContextsResource:
         Deprecated.
         """
         return cast('_t.PageBeanCustomFieldContextDefaultValue', self._runtime.call('get_default_values', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def list_default_values_iter(self, *, field_id: str, context_id: builtins.list[int] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomFieldContextDefaultValue]:
+        """Iterate every item across pages of ``list_default_values``."""
+        return cast("Iterator[_t.CustomFieldContextDefaultValue]", self._runtime.paginate('get_default_values', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def set_default_values(self, *, field_id: str, default_values: builtins.list[_t.CustomFieldContextDefaultValue] | Unset = UNSET) -> Any:
         """
@@ -6090,6 +6194,10 @@ class _JiraIssueCustomFieldContextsResource:
         """
         return cast('_t.PageBeanContextDefaultValues', self._runtime.call('get_context_default_values', call_args({'field_id': field_id, 'context_id': context_id, 'issue_type_id': issue_type_id, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_context_default_values_iter(self, *, field_id: str, context_id: builtins.list[int] | Unset = UNSET, issue_type_id: builtins.list[str] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContextDefaultValues]:
+        """Iterate every item across pages of ``list_context_default_values``."""
+        return cast("Iterator[_t.ContextDefaultValues]", self._runtime.paginate('get_context_default_values', call_args({'field_id': field_id, 'context_id': context_id, 'issue_type_id': issue_type_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def set_context_default_values(self, *, field_id: str, contexts: builtins.list[_t.ContextDefaultValueUpdate]) -> Any:
         """
         Set default values for a custom field by context and issue type
@@ -6111,6 +6219,10 @@ class _JiraIssueCustomFieldContextsResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanIssueTypeToContextMapping', self._runtime.call('get_issue_type_mappings_for_contexts', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def list_issue_type_mappings_for_contexts_iter(self, *, field_id: str, context_id: builtins.list[int] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeToContextMapping]:
+        """Iterate every item across pages of ``list_issue_type_mappings_for_contexts``."""
+        return cast("Iterator[_t.IssueTypeToContextMapping]", self._runtime.paginate('get_issue_type_mappings_for_contexts', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def list_custom_field_contexts_for_projects_and_issue_types(self, *, field_id: str, mappings: builtins.list[_t.ProjectIssueTypeMapping], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanContextForProjectAndIssueType:
         """
@@ -6139,6 +6251,10 @@ class _JiraIssueCustomFieldContextsResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanCustomFieldContextProjectMapping', self._runtime.call('get_project_context_mapping', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def get_project_context_mapping_iter(self, *, field_id: str, context_id: builtins.list[int] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomFieldContextProjectMapping]:
+        """Iterate every item across pages of ``get_project_context_mapping``."""
+        return cast("Iterator[_t.CustomFieldContextProjectMapping]", self._runtime.paginate('get_project_context_mapping', call_args({'field_id': field_id, 'context_id': context_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def update_custom_field_context(self, *, field_id: str, context_id: int, description: str | Unset = UNSET, name: str | Unset = UNSET) -> Any:
         """
@@ -6253,6 +6369,10 @@ class _JiraIssueCustomFieldOptionsResource:
         """
         return cast('_t.PageBeanCustomFieldContextOption', self._runtime.call('get_options_for_context', call_args({'field_id': field_id, 'context_id': context_id, 'option_id': option_id, 'query': query, 'only_options': only_options, 'start_at': start_at, 'max_results': max_results})))
 
+    def get_options_for_context_iter(self, *, field_id: str, context_id: int, option_id: int | Unset = UNSET, query: str | Unset = UNSET, only_options: bool | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomFieldContextOption]:
+        """Iterate every item across pages of ``get_options_for_context``."""
+        return cast("Iterator[_t.CustomFieldContextOption]", self._runtime.paginate('get_options_for_context', call_args({'field_id': field_id, 'context_id': context_id, 'option_id': option_id, 'query': query, 'only_options': only_options, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def update_custom_field_option(self, *, field_id: str, context_id: int, options: builtins.list[_t.CustomFieldOptionUpdate] | Unset = UNSET) -> _t.CustomFieldUpdatedContextOptionsList:
         """
         Update custom field options (context)
@@ -6337,6 +6457,10 @@ class _JiraIssueCustomFieldOptionsAppsResource:
         """
         return cast('_t.PageBeanIssueFieldOption', self._runtime.call('get_all_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'field_key': field_key})))
 
+    def list_all_issue_field_options_iter(self, *, field_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueFieldOption]:
+        """Iterate every item across pages of ``list_all_issue_field_options``."""
+        return cast("Iterator[_t.IssueFieldOption]", self._runtime.paginate('get_all_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'field_key': field_key}), max_items=max_items))
+
     def create_issue_field_option(self, *, field_key: str, value: str, config: _t.IssueFieldOptionConfiguration | Unset = UNSET, properties: builtins.dict[str, Any] | Unset = UNSET) -> _t.IssueFieldOption:
         """
         Create issue field option
@@ -6363,6 +6487,10 @@ class _JiraIssueCustomFieldOptionsAppsResource:
         """
         return cast('_t.PageBeanIssueFieldOption', self._runtime.call('get_selectable_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'field_key': field_key})))
 
+    def list_selectable_issue_field_options_iter(self, *, field_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, project_id: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueFieldOption]:
+        """Iterate every item across pages of ``list_selectable_issue_field_options``."""
+        return cast("Iterator[_t.IssueFieldOption]", self._runtime.paginate('get_selectable_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'field_key': field_key}), max_items=max_items))
+
     def list_visible_issue_field_options(self, *, field_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, project_id: int | Unset = UNSET) -> _t.PageBeanIssueFieldOption:
         """
         Get visible issue field options
@@ -6374,6 +6502,10 @@ class _JiraIssueCustomFieldOptionsAppsResource:
         **[Permissions](#permissions) required:** Permission to access Jira.
         """
         return cast('_t.PageBeanIssueFieldOption', self._runtime.call('get_visible_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'field_key': field_key})))
+
+    def list_visible_issue_field_options_iter(self, *, field_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, project_id: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueFieldOption]:
+        """Iterate every item across pages of ``list_visible_issue_field_options``."""
+        return cast("Iterator[_t.IssueFieldOption]", self._runtime.paginate('get_visible_issue_field_options', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'field_key': field_key}), max_items=max_items))
 
     def get_issue_field_option(self, *, field_key: str, option_id: int) -> _t.IssueFieldOption:
         """
@@ -6487,6 +6619,10 @@ class _JiraIssueFieldConfigurationsResource:
         """
         return cast('_t.PageBeanFieldConfigurationDetails', self._runtime.call('get_all_field_configurations', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'is_default': is_default, 'query': query})))
 
+    def list_all_field_configurations_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, is_default: bool | Unset = UNSET, query: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldConfigurationDetails]:
+        """Iterate every item across pages of ``list_all_field_configurations``."""
+        return cast("Iterator[_t.FieldConfigurationDetails]", self._runtime.paginate('get_all_field_configurations', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'is_default': is_default, 'query': query}), max_items=max_items))
+
     def create_field_configuration(self, *, name: str, description: str | Unset = UNSET) -> _t.FieldConfiguration:
         """
         Create field configuration
@@ -6551,6 +6687,10 @@ class _JiraIssueFieldConfigurationsResource:
         """
         return cast('_t.PageBeanFieldConfigurationItem', self._runtime.call('get_field_configuration_items', call_args({'id': id, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_field_configuration_items_iter(self, *, id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldConfigurationItem]:
+        """Iterate every item across pages of ``list_field_configuration_items``."""
+        return cast("Iterator[_t.FieldConfigurationItem]", self._runtime.paginate('get_field_configuration_items', call_args({'id': id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def update_field_configuration_items(self, *, id: int, field_configuration_items: builtins.list[_t.FieldConfigurationItem]) -> Any:
         """
         Update field configuration items
@@ -6587,6 +6727,10 @@ class _JiraIssueFieldConfigurationsResource:
         """
         return cast('_t.PageBeanFieldConfigurationScheme', self._runtime.call('get_all_field_configuration_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id})))
 
+    def list_all_field_configuration_schemes_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldConfigurationScheme]:
+        """Iterate every item across pages of ``list_all_field_configuration_schemes``."""
+        return cast("Iterator[_t.FieldConfigurationScheme]", self._runtime.paginate('get_all_field_configuration_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id}), max_items=max_items))
+
     def create_field_configuration_scheme(self, *, name: str, description: str | Unset = UNSET) -> _t.FieldConfigurationScheme:
         """
         Create field configuration scheme
@@ -6619,6 +6763,10 @@ class _JiraIssueFieldConfigurationsResource:
         """
         return cast('_t.PageBeanFieldConfigurationIssueTypeItem', self._runtime.call('get_field_configuration_scheme_mappings', call_args({'start_at': start_at, 'max_results': max_results, 'field_configuration_scheme_id': field_configuration_scheme_id})))
 
+    def list_field_configuration_scheme_mappings_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, field_configuration_scheme_id: builtins.list[int] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldConfigurationIssueTypeItem]:
+        """Iterate every item across pages of ``list_field_configuration_scheme_mappings``."""
+        return cast("Iterator[_t.FieldConfigurationIssueTypeItem]", self._runtime.paginate('get_field_configuration_scheme_mappings', call_args({'start_at': start_at, 'max_results': max_results, 'field_configuration_scheme_id': field_configuration_scheme_id}), max_items=max_items))
+
     def get_field_configuration_scheme_project_mapping(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanFieldConfigurationSchemeProjects:
         """
         Get field configuration schemes for projects
@@ -6636,6 +6784,10 @@ class _JiraIssueFieldConfigurationsResource:
         Deprecated.
         """
         return cast('_t.PageBeanFieldConfigurationSchemeProjects', self._runtime.call('get_field_configuration_scheme_project_mapping', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id})))
+
+    def get_field_configuration_scheme_project_mapping_iter(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldConfigurationSchemeProjects]:
+        """Iterate every item across pages of ``get_field_configuration_scheme_project_mapping``."""
+        return cast("Iterator[_t.FieldConfigurationSchemeProjects]", self._runtime.paginate('get_field_configuration_scheme_project_mapping', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id}), max_items=max_items))
 
     def assign_field_configuration_scheme_to_project(self, *, project_id: str, field_configuration_scheme_id: str | Unset = UNSET) -> Any:
         """
@@ -6768,6 +6920,10 @@ class _JiraIssueFieldsResource:
         """
         return cast('_t.PageBeanField', self._runtime.call('get_fields_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'type': type_, 'id': id, 'query': query, 'order_by': order_by, 'expand': expand, 'project_ids': project_ids})))
 
+    def get_fields_paginated_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, type_: builtins.list[_t.GetFieldsPaginatedTypeItem] | Unset = UNSET, id: builtins.list[str] | Unset = UNSET, query: str | Unset = UNSET, order_by: _t.GetFieldsPaginatedOrderBy | Unset = UNSET, expand: str | Unset = UNSET, project_ids: builtins.list[int] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Field]:
+        """Iterate every item across pages of ``get_fields_paginated``."""
+        return cast("Iterator[_t.Field]", self._runtime.paginate('get_fields_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'type': type_, 'id': id, 'query': query, 'order_by': order_by, 'expand': expand, 'project_ids': project_ids}), max_items=max_items))
+
     def get_trashed_fields_paginated(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[str] | Unset = UNSET, query: str | Unset = UNSET, expand: _t.GetTrashedFieldsPaginatedExpand | Unset = UNSET, order_by: str | Unset = UNSET) -> _t.PageBeanField:
         """
         Get fields in trash paginated
@@ -6779,6 +6935,10 @@ class _JiraIssueFieldsResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanField', self._runtime.call('get_trashed_fields_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query': query, 'expand': expand, 'order_by': order_by})))
+
+    def get_trashed_fields_paginated_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[str] | Unset = UNSET, query: str | Unset = UNSET, expand: _t.GetTrashedFieldsPaginatedExpand | Unset = UNSET, order_by: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Field]:
+        """Iterate every item across pages of ``get_trashed_fields_paginated``."""
+        return cast("Iterator[_t.Field]", self._runtime.paginate('get_trashed_fields_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query': query, 'expand': expand, 'order_by': order_by}), max_items=max_items))
 
     def update_custom_field(self, *, field_id: str, description: str | Unset = UNSET, name: str | Unset = UNSET, searcher_key: _t.UpdateCustomFieldDetailsSearcherKey | Unset = UNSET) -> Any:
         """
@@ -6800,6 +6960,10 @@ class _JiraIssueFieldsResource:
         """
         return cast('_t.PageBeanFieldProjectAssociation', self._runtime.call('get_field_project_associations', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_field_project_associations_iter(self, *, field_id: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FieldProjectAssociation]:
+        """Iterate every item across pages of ``list_field_project_associations``."""
+        return cast("Iterator[_t.FieldProjectAssociation]", self._runtime.paginate('get_field_project_associations', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def get_contexts_for_field_deprecated(self, *, field_id: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanContext:
         """
         Get contexts for a field
@@ -6811,6 +6975,10 @@ class _JiraIssueFieldsResource:
         Deprecated.
         """
         return cast('_t.PageBeanContext', self._runtime.call('get_contexts_for_field_deprecated', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results})))
+
+    def get_contexts_for_field_deprecated_iter(self, *, field_id: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Context]:
+        """Iterate every item across pages of ``get_contexts_for_field_deprecated``."""
+        return cast("Iterator[_t.Context]", self._runtime.paginate('get_contexts_for_field_deprecated', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def delete_custom_field(self, *, id: str) -> None:
         """
@@ -6855,6 +7023,10 @@ class _JiraIssueFieldsResource:
         **[Permissions](#permissions) required:** Permission to access Jira.
         """
         return cast('_t.PageBean2ProjectFieldBean', self._runtime.call('get_project_fields', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'work_type_id': work_type_id, 'field_id': field_id})))
+
+    def list_project_fields_iter(self, *, project_id: builtins.list[int], work_type_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, field_id: builtins.list[str] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ProjectFieldBean]:
+        """Iterate every item across pages of ``list_project_fields``."""
+        return cast("Iterator[_t.ProjectFieldBean]", self._runtime.paginate('get_project_fields', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id, 'work_type_id': work_type_id, 'field_id': field_id}), max_items=max_items))
 
 class _JiraIssueLinkTypesResource:
     """Operations under ``jira.issue_link_types``."""
@@ -7717,6 +7889,10 @@ class _JiraIssueSearchResource:
         """
         return cast('_t.SearchAndReconcileResults', self._runtime.call('search_issues', call_args({'jql': jql, 'next_page_token': next_page_token, 'max_results': max_results, 'fields': fields, 'expand': expand, 'properties': properties, 'fields_by_keys': fields_by_keys, 'fail_fast': fail_fast, 'reconcile_issues': reconcile_issues, 'include_archived_projects': include_archived_projects})))
 
+    def search_issues_iter(self, *, jql: str | Unset = UNSET, next_page_token: str | Unset = UNSET, max_results: int | Unset = UNSET, fields: builtins.list[str] | Unset = UNSET, expand: str | Unset = UNSET, properties: builtins.list[str] | Unset = UNSET, fields_by_keys: bool | Unset = UNSET, fail_fast: bool | Unset = UNSET, reconcile_issues: builtins.list[int] | Unset = UNSET, include_archived_projects: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraIssueBean]:
+        """Iterate every item across pages of ``search_issues``."""
+        return cast("Iterator[_t.JiraIssueBean]", self._runtime.paginate('search_issues', call_args({'jql': jql, 'next_page_token': next_page_token, 'max_results': max_results, 'fields': fields, 'expand': expand, 'properties': properties, 'fields_by_keys': fields_by_keys, 'fail_fast': fail_fast, 'reconcile_issues': reconcile_issues, 'include_archived_projects': include_archived_projects}), max_items=max_items))
+
     def search_issues_post(self, *, expand: str | Unset = UNSET, fields: builtins.list[str] | Unset = UNSET, fields_by_keys: bool | Unset = UNSET, include_archived_projects: bool | Unset = UNSET, jql: str | Unset = UNSET, max_results: int | Unset = UNSET, next_page_token: str | Unset = UNSET, properties: builtins.list[str] | Unset = UNSET, reconcile_issues: builtins.list[int] | Unset = UNSET) -> _t.SearchAndReconcileResults:
         """
         Search for issues using JQL enhanced search (POST)
@@ -7747,6 +7923,10 @@ class _JiraIssueSecurityLevelResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanIssueSecurityLevelMember', self._runtime.call('get_issue_security_level_members', call_args({'issue_security_scheme_id': issue_security_scheme_id, 'start_at': start_at, 'max_results': max_results, 'issue_security_level_id': issue_security_level_id, 'expand': expand})))
+
+    def list_members_iter(self, *, issue_security_scheme_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, issue_security_level_id: builtins.list[str] | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueSecurityLevelMember]:
+        """Iterate every item across pages of ``list_members``."""
+        return cast("Iterator[_t.IssueSecurityLevelMember]", self._runtime.paginate('get_issue_security_level_members', call_args({'issue_security_scheme_id': issue_security_scheme_id, 'start_at': start_at, 'max_results': max_results, 'issue_security_level_id': issue_security_level_id, 'expand': expand}), max_items=max_items))
 
     def get(self, *, id: str) -> _t.SecurityLevel:
         """
@@ -8020,6 +8200,10 @@ class _JiraIssueTypeSchemesResource:
         """
         return cast('_t.PageBeanIssueTypeScheme', self._runtime.call('get_all_issue_type_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'order_by': order_by, 'expand': expand, 'query_string': query_string})))
 
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, order_by: _t.GetAllIssueTypeSchemesOrderBy | Unset = UNSET, expand: str | Unset = UNSET, query_string: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeScheme]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.IssueTypeScheme]", self._runtime.paginate('get_all_issue_type_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'order_by': order_by, 'expand': expand, 'query_string': query_string}), max_items=max_items))
+
     def create(self, *, issue_type_ids: builtins.list[str], name: str, default_issue_type_id: str | Unset = UNSET, description: str | Unset = UNSET) -> _t.IssueTypeSchemeId:
         """
         Create issue type scheme
@@ -8042,6 +8226,10 @@ class _JiraIssueTypeSchemesResource:
         """
         return cast('_t.PageBeanIssueTypeSchemeMapping', self._runtime.call('get_issue_type_schemes_mapping', call_args({'start_at': start_at, 'max_results': max_results, 'issue_type_scheme_id': issue_type_scheme_id})))
 
+    def get_mapping_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, issue_type_scheme_id: builtins.list[int] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeSchemeMapping]:
+        """Iterate every item across pages of ``get_mapping``."""
+        return cast("Iterator[_t.IssueTypeSchemeMapping]", self._runtime.paginate('get_issue_type_schemes_mapping', call_args({'start_at': start_at, 'max_results': max_results, 'issue_type_scheme_id': issue_type_scheme_id}), max_items=max_items))
+
     def list_for_projects(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanIssueTypeSchemeProjects:
         """
         Get issue type schemes for projects
@@ -8053,6 +8241,10 @@ class _JiraIssueTypeSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanIssueTypeSchemeProjects', self._runtime.call('get_issue_type_scheme_for_projects', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id})))
+
+    def list_for_projects_iter(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeSchemeProjects]:
+        """Iterate every item across pages of ``list_for_projects``."""
+        return cast("Iterator[_t.IssueTypeSchemeProjects]", self._runtime.paginate('get_issue_type_scheme_for_projects', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id}), max_items=max_items))
 
     def assign_to_project(self, *, issue_type_scheme_id: str, project_id: str) -> Any:
         """
@@ -8156,6 +8348,10 @@ class _JiraIssueTypeScreenSchemesResource:
         """
         return cast('_t.PageBeanIssueTypeScreenScheme', self._runtime.call('get_issue_type_screen_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query_string': query_string, 'order_by': order_by, 'expand': expand})))
 
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, query_string: str | Unset = UNSET, order_by: _t.GetIssueTypeScreenSchemesOrderBy | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeScreenScheme]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.IssueTypeScreenScheme]", self._runtime.paginate('get_issue_type_screen_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query_string': query_string, 'order_by': order_by, 'expand': expand}), max_items=max_items))
+
     def create(self, *, issue_type_mappings: builtins.list[_t.IssueTypeScreenSchemeMapping], name: str, description: str | Unset = UNSET) -> _t.IssueTypeScreenSchemeId:
         """
         Create issue type screen scheme
@@ -8178,6 +8374,10 @@ class _JiraIssueTypeScreenSchemesResource:
         """
         return cast('_t.PageBeanIssueTypeScreenSchemeItem', self._runtime.call('get_issue_type_screen_scheme_mappings', call_args({'start_at': start_at, 'max_results': max_results, 'issue_type_screen_scheme_id': issue_type_screen_scheme_id})))
 
+    def list_mappings_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, issue_type_screen_scheme_id: builtins.list[int] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeScreenSchemeItem]:
+        """Iterate every item across pages of ``list_mappings``."""
+        return cast("Iterator[_t.IssueTypeScreenSchemeItem]", self._runtime.paginate('get_issue_type_screen_scheme_mappings', call_args({'start_at': start_at, 'max_results': max_results, 'issue_type_screen_scheme_id': issue_type_screen_scheme_id}), max_items=max_items))
+
     def list_project_associations(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.PageBeanIssueTypeScreenSchemesProjects:
         """
         Get issue type screen schemes for projects
@@ -8189,6 +8389,10 @@ class _JiraIssueTypeScreenSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanIssueTypeScreenSchemesProjects', self._runtime.call('get_issue_type_screen_scheme_project_associations', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id})))
+
+    def list_project_associations_iter(self, *, project_id: builtins.list[int], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.IssueTypeScreenSchemesProjects]:
+        """Iterate every item across pages of ``list_project_associations``."""
+        return cast("Iterator[_t.IssueTypeScreenSchemesProjects]", self._runtime.paginate('get_issue_type_screen_scheme_project_associations', call_args({'start_at': start_at, 'max_results': max_results, 'project_id': project_id}), max_items=max_items))
 
     def assign_to_project(self, *, issue_type_screen_scheme_id: str | Unset = UNSET, project_id: str | Unset = UNSET) -> Any:
         """
@@ -8263,6 +8467,10 @@ class _JiraIssueTypeScreenSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanProjectDetails', self._runtime.call('get_projects_for_issue_type_screen_scheme', call_args({'issue_type_screen_scheme_id': issue_type_screen_scheme_id, 'start_at': start_at, 'max_results': max_results, 'query': query})))
+
+    def get_iter(self, *, issue_type_screen_scheme_id: int, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, query: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraProjectDetails]:
+        """Iterate every item across pages of ``get``."""
+        return cast("Iterator[_t.JiraProjectDetails]", self._runtime.paginate('get_projects_for_issue_type_screen_scheme', call_args({'issue_type_screen_scheme_id': issue_type_screen_scheme_id, 'start_at': start_at, 'max_results': max_results, 'query': query}), max_items=max_items))
 
 class _JiraIssueTypesResource:
     """Operations under ``jira.issue_types``."""
@@ -9084,6 +9292,10 @@ class _JiraIssuesResource:
         """
         return cast('_t.PageBeanChangelog', self._runtime.call('get_change_logs', call_args({'issue_id_or_key': issue_id_or_key, 'start_at': start_at, 'max_results': max_results})))
 
+    def list_change_logs_iter(self, *, issue_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraChangelog]:
+        """Iterate every item across pages of ``list_change_logs``."""
+        return cast("Iterator[_t.JiraChangelog]", self._runtime.paginate('get_change_logs', call_args({'issue_id_or_key': issue_id_or_key, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def list_change_logs_by_ids(self, *, issue_id_or_key: str, changelog_ids: builtins.list[int]) -> _t.JiraPageOfChangelogs:
         """
         Get changelogs by IDs
@@ -9520,6 +9732,10 @@ class _JiraJqlFunctionsAppsResource:
         """
         return cast('_t.PageBean2JqlFunctionPrecomputationBean', self._runtime.call('get_precomputations', call_args({'function_key': function_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by})))
 
+    def list_precomputations_iter(self, *, function_key: builtins.list[str] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, order_by: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JqlFunctionPrecomputationBean]:
+        """Iterate every item across pages of ``list_precomputations``."""
+        return cast("Iterator[_t.JqlFunctionPrecomputationBean]", self._runtime.paginate('get_precomputations', call_args({'function_key': function_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by}), max_items=max_items))
+
     def update_precomputations(self, *, skip_not_found_precomputations: bool | Unset = UNSET, values: builtins.list[_t.JqlFunctionPrecomputationUpdateBean] | Unset = UNSET) -> _t.JqlFunctionPrecomputationUpdateResponse:
         """
         Update precomputations (apps)
@@ -9557,6 +9773,10 @@ class _JiraLabelsResource:
         Returns a [paginated](#pagination) list of labels.
         """
         return cast('_t.PageBeanString', self._runtime.call('get_all_labels', call_args({'start_at': start_at, 'max_results': max_results, 'query': query, 'scope': scope})))
+
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, query: str | Unset = UNSET, scope: str | Unset = UNSET, max_items: int | None = None) -> Iterator[str]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[str]", self._runtime.paginate('get_all_labels', call_args({'start_at': start_at, 'max_results': max_results, 'query': query, 'scope': scope}), max_items=max_items))
 
 class _JiraLicenseMetricsResource:
     """Operations under ``jira.license_metrics``."""
@@ -10127,6 +10347,10 @@ class _JiraPoliciesResource:
         """
         return cast('_t.PolicySummaryResponse', self._runtime.call('list_policies', call_args({'start_at': start_at, 'max_results': max_results, 'cursor': cursor})))
 
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PolicySummary]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.PolicySummary]", self._runtime.paginate('list_policies', call_args({'start_at': start_at, 'max_results': max_results, 'cursor': cursor}), max_items=max_items))
+
     def get_state(self, *, project_id_or_key: str) -> builtins.list[_t.StatePolicyDocument]:
         """
         Get project policy state
@@ -10485,6 +10709,10 @@ class _JiraProjectComponentsResource:
         """
         return cast('_t.PageBean2ComponentJsonBean', self._runtime.call('find_components_for_projects', call_args({'project_ids_or_keys': project_ids_or_keys, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'query': query})))
 
+    def find_components_for_projects_iter(self, *, project_ids_or_keys: builtins.list[str] | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, order_by: _t.FindComponentsForProjectsOrderBy | Unset = UNSET, query: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ComponentJsonBean]:
+        """Iterate every item across pages of ``find_components_for_projects``."""
+        return cast("Iterator[_t.ComponentJsonBean]", self._runtime.paginate('find_components_for_projects', call_args({'project_ids_or_keys': project_ids_or_keys, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'query': query}), max_items=max_items))
+
     def create_component(self, *, ari: str | Unset = UNSET, assignee: _t.JiraUser | Unset = UNSET, assignee_type: _t.ProjectComponentAssigneeType | Unset = UNSET, description: str | Unset = UNSET, id: str | Unset = UNSET, is_assignee_type_valid: bool | Unset = UNSET, lead: _t.JiraUser | Unset = UNSET, lead_account_id: str | Unset = UNSET, lead_user_name: str | Unset = UNSET, metadata: builtins.dict[str, str] | Unset = UNSET, name: str | Unset = UNSET, project: str | Unset = UNSET, project_id: int | Unset = UNSET, real_assignee: _t.JiraUser | Unset = UNSET, real_assignee_type: _t.ProjectComponentRealAssigneeType | Unset = UNSET, self_: str | Unset = UNSET) -> _t.ProjectComponent:
         """
         Create component
@@ -10563,6 +10791,10 @@ class _JiraProjectComponentsResource:
         **[Permissions](#permissions) required:** *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
         """
         return cast('_t.PageBeanComponentWithIssueCount', self._runtime.call('get_project_components_paginated', call_args({'project_id_or_key': project_id_or_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'component_source': component_source, 'query': query})))
+
+    def get_paginated_iter(self, *, project_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, order_by: _t.GetProjectComponentsPaginatedOrderBy | Unset = UNSET, component_source: _t.GetProjectComponentsPaginatedComponentSource | Unset = UNSET, query: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ComponentWithIssueCount]:
+        """Iterate every item across pages of ``get_paginated``."""
+        return cast("Iterator[_t.ComponentWithIssueCount]", self._runtime.paginate('get_project_components_paginated', call_args({'project_id_or_key': project_id_or_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'component_source': component_source, 'query': query}), max_items=max_items))
 
     def list(self, *, project_id_or_key: str, component_source: _t.GetProjectComponentsComponentSource | Unset = UNSET) -> builtins.list[_t.ProjectComponent]:
         """
@@ -11116,6 +11348,10 @@ class _JiraProjectVersionsResource:
         """
         return cast('_t.PageBeanVersion', self._runtime.call('get_project_versions_paginated', call_args({'project_id_or_key': project_id_or_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'query': query, 'status': status, 'expand': expand})))
 
+    def get_paginated_iter(self, *, project_id_or_key: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, order_by: _t.GetProjectVersionsPaginatedOrderBy | Unset = UNSET, query: str | Unset = UNSET, status: str | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraVersion]:
+        """Iterate every item across pages of ``get_paginated``."""
+        return cast("Iterator[_t.JiraVersion]", self._runtime.paginate('get_project_versions_paginated', call_args({'project_id_or_key': project_id_or_key, 'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'query': query, 'status': status, 'expand': expand}), max_items=max_items))
+
     def list(self, *, project_id_or_key: str, expand: str | Unset = UNSET) -> builtins.list[_t.JiraVersion]:
         """
         Get project versions
@@ -11375,6 +11611,10 @@ class _JiraProjectsResource:
         """
         return cast('_t.PageBeanProject', self._runtime.call('search_projects', call_args({'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'id': id, 'keys': keys, 'query': query, 'type_key': type_key, 'category_id': category_id, 'action': action, 'expand': expand, 'status': status, 'properties': properties, 'property_query': property_query, 'nulls_last': nulls_last})))
 
+    def search_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, order_by: _t.SearchProjectsOrderBy | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, keys: builtins.list[str] | Unset = UNSET, query: str | Unset = UNSET, type_key: str | Unset = UNSET, category_id: int | Unset = UNSET, action: _t.SearchProjectsAction | Unset = UNSET, expand: str | Unset = UNSET, status: builtins.list[_t.SearchProjectsStatusItem] | Unset = UNSET, properties: builtins.list[_t.StringList] | Unset = UNSET, property_query: str | Unset = UNSET, nulls_last: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Project]:
+        """Iterate every item across pages of ``search``."""
+        return cast("Iterator[_t.Project]", self._runtime.paginate('search_projects', call_args({'start_at': start_at, 'max_results': max_results, 'order_by': order_by, 'id': id, 'keys': keys, 'query': query, 'type_key': type_key, 'category_id': category_id, 'action': action, 'expand': expand, 'status': status, 'properties': properties, 'property_query': property_query, 'nulls_last': nulls_last}), max_items=max_items))
+
     def get(self, *, project_id_or_key: str, expand: str | Unset = UNSET, properties: builtins.list[str] | Unset = UNSET) -> _t.Project:
         """
         Get project
@@ -11504,6 +11744,10 @@ class _JiraScreenSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanScreenScheme', self._runtime.call('get_screen_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'expand': expand, 'query_string': query_string, 'order_by': order_by})))
+
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, expand: str | Unset = UNSET, query_string: str | Unset = UNSET, order_by: _t.GetScreenSchemesOrderBy | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ScreenScheme]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.ScreenScheme]", self._runtime.paginate('get_screen_schemes', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'expand': expand, 'query_string': query_string, 'order_by': order_by}), max_items=max_items))
 
     def create(self, *, name: str, screens: _t.ScreenTypes, description: str | Unset = UNSET) -> _t.ScreenSchemeId:
         """
@@ -11675,6 +11919,10 @@ class _JiraScreensResource:
         """
         return cast('_t.PageBeanScreenWithTab', self._runtime.call('get_screens_for_field', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results, 'expand': expand})))
 
+    def get_for_field_iter(self, *, field_id: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ScreenWithTab]:
+        """Iterate every item across pages of ``get_for_field``."""
+        return cast("Iterator[_t.ScreenWithTab]", self._runtime.paginate('get_screens_for_field', call_args({'field_id': field_id, 'start_at': start_at, 'max_results': max_results, 'expand': expand}), max_items=max_items))
+
     def list(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, query_string: str | Unset = UNSET, scope: builtins.list[_t.GetScreensScopeItem] | Unset = UNSET, order_by: _t.GetScreensOrderBy | Unset = UNSET) -> _t.PageBeanScreen:
         """
         Get screens
@@ -11684,6 +11932,10 @@ class _JiraScreensResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanScreen', self._runtime.call('get_screens', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query_string': query_string, 'scope': scope, 'order_by': order_by})))
+
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, id: builtins.list[int] | Unset = UNSET, query_string: str | Unset = UNSET, scope: builtins.list[_t.GetScreensScopeItem] | Unset = UNSET, order_by: _t.GetScreensOrderBy | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Screen]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.Screen]", self._runtime.paginate('get_screens', call_args({'start_at': start_at, 'max_results': max_results, 'id': id, 'query_string': query_string, 'scope': scope, 'order_by': order_by}), max_items=max_items))
 
     def create(self, *, name: str, description: str | Unset = UNSET) -> _t.Screen:
         """
@@ -11837,6 +12089,10 @@ class _JiraStatusResource:
          *  *Administer Jira* [project permission.](https://confluence.atlassian.com/x/yodKLg)
         """
         return cast('_t.PageOfStatuses', self._runtime.call('search', call_args({'project_id': project_id, 'start_at': start_at, 'max_results': max_results, 'search_string': search_string, 'status_category': status_category, 'include_global_statuses': include_global_statuses})))
+
+    def search_iter(self, *, project_id: str | Unset = UNSET, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, search_string: str | Unset = UNSET, status_category: str | Unset = UNSET, include_global_statuses: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraStatus]:
+        """Iterate every item across pages of ``search``."""
+        return cast("Iterator[_t.JiraStatus]", self._runtime.paginate('search', call_args({'project_id': project_id, 'start_at': start_at, 'max_results': max_results, 'search_string': search_string, 'status_category': status_category, 'include_global_statuses': include_global_statuses}), max_items=max_items))
 
     def get_project_issue_type_usages_for(self, *, status_id: str, project_id: str, next_page_token: str | Unset = UNSET, max_results: int | Unset = UNSET) -> _t.StatusProjectIssueTypeUsageDto:
         """
@@ -12085,6 +12341,10 @@ class _JiraUiModificationsAppsResource:
         The new `read:app-data:jira` OAuth scope is 100% optional now, and not using it won't break your app. However, we recommend adding it to your app's scope list because we will eventually make it mandatory.
         """
         return cast('_t.PageBeanUiModificationDetails', self._runtime.call('get_ui_modifications', call_args({'start_at': start_at, 'max_results': max_results, 'expand': expand})))
+
+    def list_ui_modifications_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.UiModificationDetails]:
+        """Iterate every item across pages of ``list_ui_modifications``."""
+        return cast("Iterator[_t.UiModificationDetails]", self._runtime.paginate('get_ui_modifications', call_args({'start_at': start_at, 'max_results': max_results, 'expand': expand}), max_items=max_items))
 
     def create_ui_modification(self, *, name: str, contexts: builtins.list[_t.UiModificationContextDetails] | Unset = UNSET, data: str | Unset = UNSET, description: str | Unset = UNSET) -> _t.UiModificationIdentifiers:
         """
@@ -12355,6 +12615,10 @@ class _JiraUserSearchResource:
         """
         return cast('_t.PageBeanUser', self._runtime.call('find_users_by_query', call_args({'query': query, 'start_at': start_at, 'max_results': max_results})))
 
+    def find_users_by_query_iter(self, *, query: str, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraUser]:
+        """Iterate every item across pages of ``find_users_by_query``."""
+        return cast("Iterator[_t.JiraUser]", self._runtime.paginate('find_users_by_query', call_args({'query': query, 'start_at': start_at, 'max_results': max_results}), max_items=max_items))
+
     def find_user_keys_by_query(self, *, query: str, start_at: int | Unset = UNSET, max_result: int | Unset = UNSET) -> _t.PageBeanUserKey:
         """
         Find user keys by query
@@ -12457,6 +12721,10 @@ class _JiraUsersResource:
         **[Permissions](#permissions) required:** Permission to access Jira.
         """
         return cast('_t.PageBeanUser', self._runtime.call('bulk_get_users', call_args({'start_at': start_at, 'max_results': max_results, 'username': username, 'key': key, 'account_id': account_id})))
+
+    def bulk_iter(self, *, account_id: builtins.list[str], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, username: builtins.list[str] | Unset = UNSET, key: builtins.list[str] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraUser]:
+        """Iterate every item across pages of ``bulk``."""
+        return cast("Iterator[_t.JiraUser]", self._runtime.paginate('bulk_get_users', call_args({'start_at': start_at, 'max_results': max_results, 'username': username, 'key': key, 'account_id': account_id}), max_items=max_items))
 
     def bulk_get_migration(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, username: builtins.list[str] | Unset = UNSET, key: builtins.list[str] | Unset = UNSET) -> builtins.list[_t.UserMigrationBean]:
         """
@@ -12576,6 +12844,10 @@ class _JiraWebhooksResource:
         **[Permissions](#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/#connect-apps) and [OAuth 2.0](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps) apps can use this operation.
         """
         return cast('_t.PageBeanWebhook', self._runtime.call('get_dynamic_webhooks_for_app', call_args({'start_at': start_at, 'max_results': max_results})))
+
+    def get_dynamic_for_app_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Webhook]:
+        """Iterate every item across pages of ``get_dynamic_for_app``."""
+        return cast("Iterator[_t.Webhook]", self._runtime.paginate('get_dynamic_webhooks_for_app', call_args({'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def register(self, *, url: str, webhooks: builtins.list[_t.WebhookDetails]) -> _t.ContainerForRegisteredWebhooks:
         """
@@ -12826,6 +13098,10 @@ class _JiraWorkflowSchemesResource:
         **[Permissions](#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
         """
         return cast('_t.PageBeanWorkflowScheme', self._runtime.call('get_all_workflow_schemes', call_args({'start_at': start_at, 'max_results': max_results})))
+
+    def list_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.WorkflowScheme]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.WorkflowScheme]", self._runtime.paginate('get_all_workflow_schemes', call_args({'start_at': start_at, 'max_results': max_results}), max_items=max_items))
 
     def create(self, *, default_workflow: str | Unset = UNSET, description: str | Unset = UNSET, draft: bool | Unset = UNSET, id: int | Unset = UNSET, issue_type_mappings: builtins.dict[str, str] | Unset = UNSET, issue_types: builtins.dict[str, _t.IssueTypeDetails] | Unset = UNSET, last_modified: str | Unset = UNSET, last_modified_user: _t.JiraUser | Unset = UNSET, name: str | Unset = UNSET, original_default_workflow: str | Unset = UNSET, original_issue_type_mappings: builtins.dict[str, str] | Unset = UNSET, self_: str | Unset = UNSET, update_draft_if_needed: bool | Unset = UNSET) -> _t.WorkflowScheme:
         """
@@ -13111,6 +13387,10 @@ class _JiraWorkflowTransitionRulesResource:
         """
         return cast('_t.PageBeanWorkflowTransitionRules', self._runtime.call('get_workflow_transition_rule_configurations', call_args({'start_at': start_at, 'max_results': max_results, 'types': types, 'keys': keys, 'workflow_names': workflow_names, 'with_tags': with_tags, 'draft': draft, 'expand': expand})))
 
+    def list_configurations_iter(self, *, types: builtins.list[_t.GetWorkflowTransitionRuleConfigurationsTypesItem], start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, keys: builtins.list[str] | Unset = UNSET, workflow_names: builtins.list[str] | Unset = UNSET, with_tags: builtins.list[str] | Unset = UNSET, draft: bool | Unset = UNSET, expand: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.WorkflowTransitionRules]:
+        """Iterate every item across pages of ``list_configurations``."""
+        return cast("Iterator[_t.WorkflowTransitionRules]", self._runtime.paginate('get_workflow_transition_rule_configurations', call_args({'start_at': start_at, 'max_results': max_results, 'types': types, 'keys': keys, 'workflow_names': workflow_names, 'with_tags': with_tags, 'draft': draft, 'expand': expand}), max_items=max_items))
+
     def update_configurations(self, *, workflows: builtins.list[_t.WorkflowTransitionRules]) -> _t.WorkflowTransitionRulesUpdateErrors:
         """
         Update workflow transition rule configurations
@@ -13205,6 +13485,10 @@ class _JiraWorkflowsResource:
         Deprecated.
         """
         return cast('_t.PageBeanWorkflow', self._runtime.call('get_workflows_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'workflow_name': workflow_name, 'expand': expand, 'query_string': query_string, 'order_by': order_by, 'is_active': is_active})))
+
+    def get_paginated_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, workflow_name: builtins.list[str] | Unset = UNSET, expand: str | Unset = UNSET, query_string: str | Unset = UNSET, order_by: _t.GetWorkflowsPaginatedOrderBy | Unset = UNSET, is_active: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Workflow]:
+        """Iterate every item across pages of ``get_paginated``."""
+        return cast("Iterator[_t.Workflow]", self._runtime.paginate('get_workflows_paginated', call_args({'start_at': start_at, 'max_results': max_results, 'workflow_name': workflow_name, 'expand': expand, 'query_string': query_string, 'order_by': order_by, 'is_active': is_active}), max_items=max_items))
 
     def delete(self, *, entity_id: str) -> None:
         """
@@ -13895,6 +14179,10 @@ class _JiraWorkflowsResource:
         """
         return cast('_t.WorkflowSearchResponse', self._runtime.call('search_workflows', call_args({'start_at': start_at, 'max_results': max_results, 'expand': expand, 'query_string': query_string, 'order_by': order_by, 'scope': scope, 'is_active': is_active, 'project_id': project_id})))
 
+    def search_iter(self, *, start_at: int | Unset = UNSET, max_results: int | Unset = UNSET, expand: str | Unset = UNSET, query_string: str | Unset = UNSET, order_by: str | Unset = UNSET, scope: str | Unset = UNSET, is_active: bool | Unset = UNSET, project_id: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.JiraWorkflow]:
+        """Iterate every item across pages of ``search``."""
+        return cast("Iterator[_t.JiraWorkflow]", self._runtime.paginate('search_workflows', call_args({'start_at': start_at, 'max_results': max_results, 'expand': expand, 'query_string': query_string, 'order_by': order_by, 'scope': scope, 'is_active': is_active, 'project_id': project_id}), max_items=max_items))
+
     def update(self, *, statuses: builtins.list[_t.WorkflowStatusUpdate] | Unset = UNSET, workflows: builtins.list[_t.WorkflowUpdate] | Unset = UNSET) -> _t.WorkflowUpdateResponse:
         """
         Bulk update workflows
@@ -14038,6 +14326,10 @@ class _ServiceDeskAssetsResource:
         """
         return cast('_t.PagedDtoAssetsWorkspaceDto', self._runtime.call('get_assets_workspaces', call_args({'start': start, 'limit': limit})))
 
+    def list_workspaces_iter(self, *, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AssetsWorkspaceDto]:
+        """Iterate every item across pages of ``list_workspaces``."""
+        return cast("Iterator[_t.AssetsWorkspaceDto]", self._runtime.paginate('get_assets_workspaces', call_args({'start': start, 'limit': limit}), max_items=max_items))
+
     def list_insight_workspaces(self, *, start: int | Unset = UNSET, limit: int | Unset = UNSET) -> _t.PagedDtoInsightWorkspaceDto:
         """
         Get insight workspaces
@@ -14045,6 +14337,10 @@ class _ServiceDeskAssetsResource:
         This endpoint is deprecated, please use /assets/workspace/.
         """
         return cast('_t.PagedDtoInsightWorkspaceDto', self._runtime.call('get_insight_workspaces', call_args({'start': start, 'limit': limit})))
+
+    def list_insight_workspaces_iter(self, *, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.InsightWorkspaceDto]:
+        """Iterate every item across pages of ``list_insight_workspaces``."""
+        return cast("Iterator[_t.InsightWorkspaceDto]", self._runtime.paginate('get_insight_workspaces', call_args({'start': start, 'limit': limit}), max_items=max_items))
 
 class _ServiceDeskCustomerResource:
     """Operations under ``service_desk.customer``."""
@@ -14104,6 +14400,10 @@ class _ServiceDeskKnowledgebaseResource:
         """
         return cast('_t.PagedDtoArticleDto', self._runtime.call('get_articles', call_args({'query': query, 'highlight': highlight, 'start': start, 'limit': limit, 'cursor': cursor, 'prev': prev})))
 
+    def list_articles_iter(self, *, query: str, highlight: bool, start: int | Unset = UNSET, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, prev: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ArticleDto]:
+        """Iterate every item across pages of ``list_articles``."""
+        return cast("Iterator[_t.ArticleDto]", self._runtime.paginate('get_articles', call_args({'query': query, 'highlight': highlight, 'start': start, 'limit': limit, 'cursor': cursor, 'prev': prev}), max_items=max_items))
+
 class _ServiceDeskOrganizationResource:
     """Operations under ``service_desk.organization``."""
 
@@ -14121,6 +14421,10 @@ class _ServiceDeskOrganizationResource:
         **Response limitations**: If the user is a customer, only those organizations of which the customer is a member are listed.
         """
         return cast('_t.PagedDtoOrganizationDto', self._runtime.call('get_organizations', call_args({'start': start, 'limit': limit, 'account_id': account_id})))
+
+    def list_organizations_iter(self, *, start: int | Unset = UNSET, limit: int | Unset = UNSET, account_id: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.OrganizationDto]:
+        """Iterate every item across pages of ``list_organizations``."""
+        return cast("Iterator[_t.OrganizationDto]", self._runtime.paginate('get_organizations', call_args({'start': start, 'limit': limit, 'account_id': account_id}), max_items=max_items))
 
     def create(self, *, name: str) -> _t.OrganizationDto:
         """
@@ -14222,6 +14526,10 @@ class _ServiceDeskOrganizationResource:
         """
         return cast('_t.PagedDtoUserDto', self._runtime.call('get_users_in_organization', call_args({'organization_id': organization_id, 'start': start, 'limit': limit})))
 
+    def get_users_in_iter(self, *, organization_id: int, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.UserDto]:
+        """Iterate every item across pages of ``get_users_in``."""
+        return cast("Iterator[_t.UserDto]", self._runtime.paginate('get_users_in_organization', call_args({'organization_id': organization_id, 'start': start, 'limit': limit}), max_items=max_items))
+
     def add_users_to(self, *, organization_id: int, body: _t.UsersOrganizationUpdateDto) -> None:
         """
         Add users to organization
@@ -14251,6 +14559,10 @@ class _ServiceDeskOrganizationResource:
         **[Permissions](#permissions) required**: Service desk's agent.
         """
         return cast('_t.PagedDtoOrganizationDto', self._runtime.call('get_service_desk_organizations', call_args({'service_desk_id': service_desk_id, 'start': start, 'limit': limit, 'account_id': account_id})))
+
+    def list_service_desk_organizations_iter(self, *, service_desk_id: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, account_id: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.OrganizationDto]:
+        """Iterate every item across pages of ``list_service_desk_organizations``."""
+        return cast("Iterator[_t.OrganizationDto]", self._runtime.paginate('get_service_desk_organizations', call_args({'service_desk_id': service_desk_id, 'start': start, 'limit': limit, 'account_id': account_id}), max_items=max_items))
 
     def add(self, *, service_desk_id: str, body: _t.OrganizationServiceDeskUpdateDto) -> None:
         """
@@ -14291,6 +14603,10 @@ class _ServiceDeskRequestResource:
         **Response limitations**: For customers, the list returned will include request they created (or were created on their behalf) or are participating in only.
         """
         return cast('_t.PagedDtoCustomerRequestDto', self._runtime.call('get_customer_requests', call_args({'search_term': search_term, 'request_ownership': request_ownership, 'request_status': request_status, 'approval_status': approval_status, 'organization_id': organization_id, 'service_desk_id': service_desk_id, 'request_type_id': request_type_id, 'expand': expand, 'start': start, 'limit': limit})))
+
+    def list_customer_requests_iter(self, *, search_term: str | Unset = UNSET, request_ownership: builtins.list[str] | Unset = UNSET, request_status: str | Unset = UNSET, approval_status: str | Unset = UNSET, organization_id: int | Unset = UNSET, service_desk_id: int | Unset = UNSET, request_type_id: int | Unset = UNSET, expand: builtins.list[str] | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomerRequestDto]:
+        """Iterate every item across pages of ``list_customer_requests``."""
+        return cast("Iterator[_t.CustomerRequestDto]", self._runtime.paginate('get_customer_requests', call_args({'search_term': search_term, 'request_ownership': request_ownership, 'request_status': request_status, 'approval_status': approval_status, 'organization_id': organization_id, 'service_desk_id': service_desk_id, 'request_type_id': request_type_id, 'expand': expand, 'start': start, 'limit': limit}), max_items=max_items))
 
     def create(self, *, channel: str | Unset = UNSET, form: _t.Form | Unset = UNSET, is_adf_request: bool | Unset = UNSET, raise_on_behalf_of: str | Unset = UNSET, request_field_values: builtins.dict[str, Any] | Unset = UNSET, request_participants: builtins.list[str] | Unset = UNSET, request_type_id: str | Unset = UNSET, service_desk_id: str | Unset = UNSET) -> _t.CustomerRequestDto:
         """
@@ -14349,6 +14665,10 @@ class _ServiceDeskRequestResource:
         """
         return cast('_t.PagedDtoApprovalDto', self._runtime.call('get_approvals', call_args({'start': start, 'limit': limit, 'issue_id_or_key': issue_id_or_key})))
 
+    def list_approvals_iter(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ApprovalDto]:
+        """Iterate every item across pages of ``list_approvals``."""
+        return cast("Iterator[_t.ApprovalDto]", self._runtime.paginate('get_approvals', call_args({'start': start, 'limit': limit, 'issue_id_or_key': issue_id_or_key}), max_items=max_items))
+
     def get_approval(self, *, issue_id_or_key: str, approval_id: int) -> _t.ApprovalDto:
         """
         Get approval by id
@@ -14380,6 +14700,10 @@ class _ServiceDeskRequestResource:
         **Response limitations**: Customers will only get a list of public attachments.
         """
         return cast('_t.PagedDtoAttachmentDto', self._runtime.call('get_attachments_for_request', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit})))
+
+    def get_iter(self, *, issue_id_or_key: str, start: int, limit: int, max_items: int | None = None) -> Iterator[_t.AttachmentDto]:
+        """Iterate every item across pages of ``get``."""
+        return cast("Iterator[_t.AttachmentDto]", self._runtime.paginate('get_attachments_for_request', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit}), max_items=max_items))
 
     def create_comment_with_attachment(self, *, issue_id_or_key: str, additional_comment: _t.AdditionalCommentDto | Unset = UNSET, public: bool | Unset = UNSET, temporary_attachment_ids: builtins.list[str] | Unset = UNSET) -> _t.AttachmentCreateResultDto:
         """
@@ -14438,6 +14762,10 @@ class _ServiceDeskRequestResource:
         """
         return cast('_t.PagedDtoCommentDto', self._runtime.call('get_request_comments', call_args({'issue_id_or_key': issue_id_or_key, 'public': public, 'internal': internal, 'expand': expand, 'start': start, 'limit': limit})))
 
+    def list_comments_iter(self, *, issue_id_or_key: str, public: bool | Unset = UNSET, internal: bool | Unset = UNSET, expand: builtins.list[str] | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CommentDto]:
+        """Iterate every item across pages of ``list_comments``."""
+        return cast("Iterator[_t.CommentDto]", self._runtime.paginate('get_request_comments', call_args({'issue_id_or_key': issue_id_or_key, 'public': public, 'internal': internal, 'expand': expand, 'start': start, 'limit': limit}), max_items=max_items))
+
     def create_comment(self, *, issue_id_or_key: str, body: str | Unset = UNSET, public: bool | Unset = UNSET) -> _t.CommentDto:
         """
         Create request comment
@@ -14473,6 +14801,10 @@ class _ServiceDeskRequestResource:
         **Response limitations**: Customers can only view public comments, and retrieve their attachments, on requests where they are the reporter or a participant whereas agents can see both internal and public comments.
         """
         return cast('_t.PagedDtoAttachmentDto', self._runtime.call('get_comment_attachments', call_args({'issue_id_or_key': issue_id_or_key, 'comment_id': comment_id, 'start': start, 'limit': limit})))
+
+    def list_comment_attachments_iter(self, *, issue_id_or_key: str, comment_id: int, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentDto]:
+        """Iterate every item across pages of ``list_comment_attachments``."""
+        return cast("Iterator[_t.AttachmentDto]", self._runtime.paginate('get_comment_attachments', call_args({'issue_id_or_key': issue_id_or_key, 'comment_id': comment_id, 'start': start, 'limit': limit}), max_items=max_items))
 
     def get_subscription_status(self, *, issue_id_or_key: str) -> _t.RequestNotificationSubscriptionDto:
         """
@@ -14514,6 +14846,10 @@ class _ServiceDeskRequestResource:
         """
         return cast('_t.PagedDtoUserDto', self._runtime.call('get_request_participants', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit})))
 
+    def list_participants_iter(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.UserDto]:
+        """Iterate every item across pages of ``list_participants``."""
+        return cast("Iterator[_t.UserDto]", self._runtime.paginate('get_request_participants', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit}), max_items=max_items))
+
     def add_participants(self, *, issue_id_or_key: str, account_ids: builtins.list[str] | Unset = UNSET, usernames: builtins.list[str] | Unset = UNSET) -> _t.PagedDtoUserDto:
         """
         Add request participants
@@ -14549,6 +14885,10 @@ class _ServiceDeskRequestResource:
         """
         return cast('_t.PagedDtoSlaInformationDto', self._runtime.call('get_sla_information', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit})))
 
+    def get_sla_information_iter(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SlaInformationDto]:
+        """Iterate every item across pages of ``get_sla_information``."""
+        return cast("Iterator[_t.SlaInformationDto]", self._runtime.paginate('get_sla_information', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit}), max_items=max_items))
+
     def get_sla_information_by_id(self, *, issue_id_or_key: str, sla_metric_id: int) -> _t.SlaInformationDto:
         """
         Get sla information by id
@@ -14572,6 +14912,10 @@ class _ServiceDeskRequestResource:
         """
         return cast('_t.PagedDtoCustomerRequestStatusDto', self._runtime.call('get_customer_request_status', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit})))
 
+    def get_customer_status_iter(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomerRequestStatusDto]:
+        """Iterate every item across pages of ``get_customer_status``."""
+        return cast("Iterator[_t.CustomerRequestStatusDto]", self._runtime.paginate('get_customer_request_status', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit}), max_items=max_items))
+
     def list_customer_transitions(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET) -> _t.PagedDtoCustomerTransitionDto:
         """
         Get customer transitions
@@ -14581,6 +14925,10 @@ class _ServiceDeskRequestResource:
         **[Permissions](#permissions) required**: Permission to view the customer request.
         """
         return cast('_t.PagedDtoCustomerTransitionDto', self._runtime.call('get_customer_transitions', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit})))
+
+    def list_customer_transitions_iter(self, *, issue_id_or_key: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomerTransitionDto]:
+        """Iterate every item across pages of ``list_customer_transitions``."""
+        return cast("Iterator[_t.CustomerTransitionDto]", self._runtime.paginate('get_customer_transitions', call_args({'issue_id_or_key': issue_id_or_key, 'start': start, 'limit': limit}), max_items=max_items))
 
     def perform_customer_transition(self, *, issue_id_or_key: str, additional_comment: _t.AdditionalCommentDto | Unset = UNSET, id: str | Unset = UNSET) -> None:
         """
@@ -14644,6 +14992,10 @@ class _ServiceDeskRequesttypeResource:
         """
         return cast('_t.PagedDtoRequestTypeDto', self._runtime.call('get_all_request_types', call_args({'search_query': search_query, 'service_desk_id': service_desk_id, 'start': start, 'limit': limit, 'expand': expand, 'include_hidden_request_types_in_search': include_hidden_request_types_in_search, 'restriction_status': restriction_status})))
 
+    def list_all_request_types_iter(self, *, search_query: str | Unset = UNSET, service_desk_id: builtins.list[int] | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, expand: builtins.list[str] | Unset = UNSET, include_hidden_request_types_in_search: bool | Unset = UNSET, restriction_status: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.RequestTypeDto]:
+        """Iterate every item across pages of ``list_all_request_types``."""
+        return cast("Iterator[_t.RequestTypeDto]", self._runtime.paginate('get_all_request_types', call_args({'search_query': search_query, 'service_desk_id': service_desk_id, 'start': start, 'limit': limit, 'expand': expand, 'include_hidden_request_types_in_search': include_hidden_request_types_in_search, 'restriction_status': restriction_status}), max_items=max_items))
+
 class _ServiceDeskServicedeskResource:
     """Operations under ``service_desk.servicedesk``."""
 
@@ -14661,6 +15013,10 @@ class _ServiceDeskServicedeskResource:
         **[Permissions](#permissions) required**: Any
         """
         return cast('_t.PagedDtoServiceDeskDto', self._runtime.call('get_service_desks', call_args({'start': start, 'limit': limit})))
+
+    def list_service_desks_iter(self, *, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ServiceDeskDto]:
+        """Iterate every item across pages of ``list_service_desks``."""
+        return cast("Iterator[_t.ServiceDeskDto]", self._runtime.paginate('get_service_desks', call_args({'start': start, 'limit': limit}), max_items=max_items))
 
     def get_service_desk(self, *, service_desk_id: str) -> _t.ServiceDeskDto:
         """
@@ -14706,6 +15062,10 @@ class _ServiceDeskServicedeskResource:
         """
         return cast('_t.PagedDtoUserDto', self._runtime.call('get_customers', call_args({'service_desk_id': service_desk_id, 'query': query, 'start': start, 'limit': limit})))
 
+    def list_customers_iter(self, *, service_desk_id: str, query: str | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.UserDto]:
+        """Iterate every item across pages of ``list_customers``."""
+        return cast("Iterator[_t.UserDto]", self._runtime.paginate('get_customers', call_args({'service_desk_id': service_desk_id, 'query': query, 'start': start, 'limit': limit}), max_items=max_items))
+
     def add_customers(self, *, service_desk_id: str, account_ids: builtins.list[str] | Unset = UNSET, usernames: builtins.list[str] | Unset = UNSET) -> None:
         """
         Add customers
@@ -14746,6 +15106,10 @@ class _ServiceDeskServicedeskResource:
         """
         return cast('_t.PagedDtoArticleDto', self._runtime.call('get_service_desk_articles', call_args({'service_desk_id': service_desk_id, 'query': query, 'highlight': highlight, 'start': start, 'limit': limit, 'cursor': cursor, 'prev': prev})))
 
+    def list_service_desk_articles_iter(self, *, service_desk_id: str, query: str, highlight: bool | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, prev: bool | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ArticleDto]:
+        """Iterate every item across pages of ``list_service_desk_articles``."""
+        return cast("Iterator[_t.ArticleDto]", self._runtime.paginate('get_service_desk_articles', call_args({'service_desk_id': service_desk_id, 'query': query, 'highlight': highlight, 'start': start, 'limit': limit, 'cursor': cursor, 'prev': prev}), max_items=max_items))
+
     def list_queues(self, *, service_desk_id: str, include_count: bool | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET) -> _t.PagedDtoQueueDto:
         """
         Get queues
@@ -14755,6 +15119,10 @@ class _ServiceDeskServicedeskResource:
         **[Permissions](#permissions) required**: service desk's Agent.
         """
         return cast('_t.PagedDtoQueueDto', self._runtime.call('get_queues', call_args({'service_desk_id': service_desk_id, 'include_count': include_count, 'start': start, 'limit': limit})))
+
+    def list_queues_iter(self, *, service_desk_id: str, include_count: bool | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.QueueDto]:
+        """Iterate every item across pages of ``list_queues``."""
+        return cast("Iterator[_t.QueueDto]", self._runtime.paginate('get_queues', call_args({'service_desk_id': service_desk_id, 'include_count': include_count, 'start': start, 'limit': limit}), max_items=max_items))
 
     def get_queue(self, *, service_desk_id: str, queue_id: int, include_count: bool | Unset = UNSET) -> _t.QueueDto:
         """
@@ -14776,6 +15144,10 @@ class _ServiceDeskServicedeskResource:
         """
         return cast('_t.PagedDtoIssueBean', self._runtime.call('get_issues_in_queue', call_args({'service_desk_id': service_desk_id, 'queue_id': queue_id, 'start': start, 'limit': limit})))
 
+    def get_issues_in_queue_iter(self, *, service_desk_id: str, queue_id: int, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ServiceDeskIssueBean]:
+        """Iterate every item across pages of ``get_issues_in_queue``."""
+        return cast("Iterator[_t.ServiceDeskIssueBean]", self._runtime.paginate('get_issues_in_queue', call_args({'service_desk_id': service_desk_id, 'queue_id': queue_id, 'start': start, 'limit': limit}), max_items=max_items))
+
     def list_request_types(self, *, service_desk_id: str, group_id: int | Unset = UNSET, expand: builtins.list[str] | Unset = UNSET, search_query: str | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, include_hidden_request_types_in_search: bool | Unset = UNSET, restriction_status: str | Unset = UNSET) -> _t.PagedDtoRequestTypeDto:
         """
         Get request types
@@ -14790,6 +15162,10 @@ class _ServiceDeskServicedeskResource:
         **[Permissions](#permissions) required**: Permission to access the service desk.
         """
         return cast('_t.PagedDtoRequestTypeDto', self._runtime.call('get_request_types', call_args({'service_desk_id': service_desk_id, 'group_id': group_id, 'expand': expand, 'search_query': search_query, 'start': start, 'limit': limit, 'include_hidden_request_types_in_search': include_hidden_request_types_in_search, 'restriction_status': restriction_status})))
+
+    def list_request_types_iter(self, *, service_desk_id: str, group_id: int | Unset = UNSET, expand: builtins.list[str] | Unset = UNSET, search_query: str | Unset = UNSET, start: int | Unset = UNSET, limit: int | Unset = UNSET, include_hidden_request_types_in_search: bool | Unset = UNSET, restriction_status: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.RequestTypeDto]:
+        """Iterate every item across pages of ``list_request_types``."""
+        return cast("Iterator[_t.RequestTypeDto]", self._runtime.paginate('get_request_types', call_args({'service_desk_id': service_desk_id, 'group_id': group_id, 'expand': expand, 'search_query': search_query, 'start': start, 'limit': limit, 'include_hidden_request_types_in_search': include_hidden_request_types_in_search, 'restriction_status': restriction_status}), max_items=max_items))
 
     def create_request_type(self, *, service_desk_id: str, description: str | Unset = UNSET, help_text: str | Unset = UNSET, issue_type_id: str | Unset = UNSET, name: str | Unset = UNSET) -> _t.RequestTypeDto:
         """
@@ -14929,6 +15305,10 @@ class _ServiceDeskServicedeskResource:
         **[Permissions](#permissions) required**: Permission to view the service desk.
         """
         return cast('_t.PagedDtoRequestTypeGroupDto', self._runtime.call('get_request_type_groups', call_args({'service_desk_id': service_desk_id, 'start': start, 'limit': limit})))
+
+    def list_request_type_groups_iter(self, *, service_desk_id: str, start: int | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.RequestTypeGroupDto]:
+        """Iterate every item across pages of ``list_request_type_groups``."""
+        return cast("Iterator[_t.RequestTypeGroupDto]", self._runtime.paginate('get_request_type_groups', call_args({'service_desk_id': service_desk_id, 'start': start, 'limit': limit}), max_items=max_items))
 
 class _ServiceDeskResource:
     """Operations under ``service_desk``."""

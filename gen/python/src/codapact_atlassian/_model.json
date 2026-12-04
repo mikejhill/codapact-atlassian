@@ -852,6 +852,14 @@
         "jira",
         "issue_custom_field_configuration_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID or key of the custom field, for example `customfield_10000`.",
@@ -4273,6 +4281,14 @@
         "jira",
         "project_components"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The project IDs and/or project keys (case sensitive).",
@@ -4918,6 +4934,14 @@
         "jira",
         "field_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "(optional) List of project IDs to filter schemes by. If not provided, schemes from all projects are returned.",
@@ -5625,6 +5649,14 @@
         "jira",
         "field_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -6341,6 +6373,14 @@
         "jira",
         "field_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -6622,6 +6662,14 @@
         "jira",
         "field_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -7684,6 +7732,14 @@
         "jira",
         "dashboards"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "String used to perform a case-insensitive partial match with `name`.",
@@ -10173,6 +10229,14 @@
         "jira",
         "issue_fields"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -10370,6 +10434,14 @@
         "jira",
         "issue_fields"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -10640,6 +10712,14 @@
         "jira",
         "issue_fields"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the field, for example `customfield_10000`.",
@@ -10782,6 +10862,14 @@
         "jira",
         "issue_custom_field_contexts"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field.",
@@ -11067,6 +11155,14 @@
         "jira",
         "issue_custom_field_contexts"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field, for example `customfield\\_10000`.",
@@ -11346,6 +11442,14 @@
         "jira",
         "issue_custom_field_contexts"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field, for example `customfield\\_10000`.",
@@ -11602,6 +11706,14 @@
         "jira",
         "issue_custom_field_contexts"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field.",
@@ -11898,6 +12010,14 @@
         "jira",
         "issue_custom_field_contexts"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field, for example `customfield\\_10000`.",
@@ -12605,6 +12725,14 @@
         "jira",
         "issue_custom_field_options"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the custom field.",
@@ -13725,6 +13853,14 @@
         "jira",
         "issue_fields"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the field to return contexts for.",
@@ -13842,6 +13978,14 @@
         "jira",
         "screens"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the field to return screens for.",
@@ -13963,6 +14107,14 @@
         "jira",
         "issue_custom_field_options_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -14180,6 +14332,14 @@
         "jira",
         "issue_custom_field_options_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -14307,6 +14467,14 @@
         "jira",
         "issue_custom_field_options_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -15274,6 +15442,14 @@
         "jira",
         "issue_field_configurations"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -15719,6 +15895,14 @@
         "jira",
         "issue_field_configurations"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the field configuration.",
@@ -15953,6 +16137,14 @@
         "jira",
         "issue_field_configurations"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -16182,6 +16374,14 @@
         "jira",
         "issue_field_configurations"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -16312,6 +16512,14 @@
         "jira",
         "issue_field_configurations"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -17446,6 +17654,14 @@
         "jira",
         "filters"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "String used to perform a case-insensitive partial match with `name`.",
@@ -19467,6 +19683,14 @@
         "jira",
         "groups"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -19640,6 +19864,14 @@
         "jira",
         "groups"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "As a group's name can change, use of `groupId` is recommended to identify a group.  \nThe name of the group. This parameter cannot be used with the `groupId` parameter.",
@@ -23145,6 +23377,14 @@
         "jira",
         "issues"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID or key of the issue.",
@@ -29812,6 +30052,14 @@
         "jira",
         "issue_security_level"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the issue security scheme. Use the [Get issue security schemes](#api-rest-api-3-issuesecurityschemes-get) operation to get a list of issue security scheme IDs.",
@@ -31992,6 +32240,14 @@
         "jira",
         "issue_type_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -32251,6 +32507,14 @@
         "jira",
         "issue_type_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -32376,6 +32640,14 @@
         "jira",
         "issue_type_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -33209,6 +33481,14 @@
         "jira",
         "issue_type_screen_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -33481,6 +33761,14 @@
         "jira",
         "issue_type_screen_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -33606,6 +33894,14 @@
         "jira",
         "issue_type_screen_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -34429,6 +34725,14 @@
         "jira",
         "issue_type_screen_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the issue type screen scheme.",
@@ -34842,6 +35146,14 @@
         "jira",
         "jql_functions_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The function key in format:\n\n *  Forge: `ari:cloud:ecosystem::extension/[App ID]/[Environment ID]/static/[Function key from manifest]`\n *  Connect: `[App key]__[Module key]`",
@@ -35513,6 +35825,14 @@
         "jira",
         "labels"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -40664,6 +40984,14 @@
         "jira",
         "policies"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -44074,6 +44402,14 @@
         "jira",
         "projects"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -45799,6 +46135,14 @@
         "jira",
         "project_components"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The project ID or project key (case sensitive).",
@@ -47678,6 +48022,14 @@
         "jira",
         "project_versions"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The project ID or project key (case sensitive).",
@@ -49145,6 +49497,14 @@
         "jira",
         "issue_fields"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -51492,6 +51852,14 @@
         "jira",
         "screens"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -53409,6 +53777,14 @@
         "jira",
         "screen_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -53995,6 +54371,16 @@
         "jira",
         "issue_search"
       ],
+      "pagination": {
+        "cursor_param": "next_page_token",
+        "items": [
+          "issues"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "next_page_token"
+        ]
+      },
       "params": [
         {
           "docs": "A [JQL](https://confluence.atlassian.com/x/egORLQ) expression. For performance reasons, this parameter requires a bounded query. A bounded query is a query with a search restriction.\n\n *  Example of an unbounded query: `order by key desc`.\n *  Example of a bounded query: `assignee = currentUser() order by key`.\n\nAdditionally, `orderBy` clause can contain a maximum of 7 fields.",
@@ -55304,6 +55690,14 @@
         "jira",
         "status"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The project the status is part of or null for global statuses.",
@@ -56044,6 +56438,14 @@
         "jira",
         "ui_modifications_apps"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -58086,6 +58488,14 @@
         "jira",
         "users"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -60183,6 +60593,14 @@
         "jira",
         "user_search"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The search query.",
@@ -62163,6 +62581,14 @@
         "jira",
         "webhooks"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -62834,6 +63260,14 @@
         "jira",
         "workflow_transition_rules"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -63218,6 +63652,14 @@
         "jira",
         "workflows"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -64449,6 +64891,14 @@
         "jira",
         "workflows"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The index of the first item to return in a page of results (page offset).",
@@ -64763,6 +65213,14 @@
         "jira",
         "workflow_schemes"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -69006,6 +69464,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "default": 0,
@@ -69034,11 +69500,8 @@
           "name": "type",
           "required": false,
           "type": {
-            "kind": "map",
-            "value": {
-              "kind": "primitive",
-              "scalar": "any"
-            }
+            "kind": "primitive",
+            "scalar": "string"
           }
         },
         {
@@ -69300,6 +69763,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The starting index of the returned boards. Base index: 0. See the 'Pagination' section at the top of this page for more details.",
@@ -69627,6 +70098,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that has the backlog containing the requested issues.",
@@ -69893,6 +70372,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested epics.",
@@ -69935,8 +70422,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "AgilePage"
       },
       "summary": "Get epics",
       "tags": [
@@ -70052,6 +70539,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested issues.",
@@ -70127,8 +70622,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get issues without epic for board",
       "tags": [
@@ -70250,6 +70745,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested issues.",
@@ -70334,8 +70837,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get board issues for epic",
       "tags": [
@@ -70581,6 +71084,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested issues.",
@@ -70857,6 +71368,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains returned projects.",
@@ -70890,8 +71409,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "AgilePage"
       },
       "summary": "Get projects",
       "tags": [
@@ -71495,6 +72014,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested quick filters.",
@@ -71792,6 +72319,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested sprints.",
@@ -71827,18 +72362,15 @@
           "name": "state",
           "required": false,
           "type": {
-            "kind": "map",
-            "value": {
-              "kind": "primitive",
-              "scalar": "any"
-            }
+            "kind": "primitive",
+            "scalar": "string"
           }
         }
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "AgilePage"
       },
       "summary": "Get all sprints",
       "tags": [
@@ -71960,6 +72492,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains requested issues.",
@@ -72044,8 +72584,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get board issues for sprint",
       "tags": [
@@ -72145,6 +72685,14 @@
         "agile",
         "board"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the board that contains the requested versions.",
@@ -72187,8 +72735,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "AgilePage"
       },
       "summary": "Get all versions",
       "tags": [
@@ -72289,6 +72837,14 @@
         "agile",
         "epic"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The starting index of the returned issues. Base index: 0. See the 'Pagination' section at the top of this page for more details.",
@@ -72355,8 +72911,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get issues without epic",
       "tags": [
@@ -72763,6 +73319,14 @@
         "agile",
         "epic"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The id or key of the epic that contains the requested issues.",
@@ -72837,8 +73401,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get issues for epic",
       "tags": [
@@ -74132,6 +74696,14 @@
         "agile",
         "sprint"
       ],
+      "pagination": {
+        "items": [
+          "issues"
+        ],
+        "kind": "offset",
+        "limit_param": "max_results",
+        "offset_param": "start_at"
+      },
       "params": [
         {
           "docs": "The ID of the sprint that contains the requested issues.",
@@ -74207,8 +74779,8 @@
       ],
       "read_only": true,
       "result": {
-        "kind": "primitive",
-        "scalar": "any"
+        "kind": "ref",
+        "name": "SearchResults"
       },
       "summary": "Get issues for sprint",
       "tags": [
@@ -74952,6 +75524,14 @@
         "service_desk",
         "assets"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "default": 0,
@@ -75412,6 +75992,14 @@
         "service_desk",
         "assets"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "default": 0,
@@ -75558,6 +76146,14 @@
         "service_desk",
         "knowledgebase"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The string used to filter the articles (required).",
@@ -75780,6 +76376,14 @@
         "service_desk",
         "organization"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The starting index of the returned objects. Base index: 0. See the [Pagination](#pagination) section for more details.",
@@ -76791,6 +77395,14 @@
         "service_desk",
         "organization"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the organization.",
@@ -77219,6 +77831,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "Filters customer requests where the request summary matches the `searchTerm`. [Wildcards](https://confluence.atlassian.com/display/JIRACORECLOUD/Search+syntax+for+text+fields) can be used in the `searchTerm` parameter.",
@@ -77785,6 +78405,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The starting index of the returned objects. Base index: 0. See the [Pagination](#pagination) section for more details.",
@@ -78210,6 +78838,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request from which the attachments will be listed.",
@@ -78766,6 +79402,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request whose comments will be retrieved.",
@@ -79217,6 +79861,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request that contains the comment.",
@@ -79690,6 +80342,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request to be queried for its participants.",
@@ -80097,6 +80757,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request whose SLAs will be retrieved.",
@@ -80362,6 +81030,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request to be retrieved.",
@@ -80502,6 +81178,14 @@
         "service_desk",
         "request"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID or key of the customer request whose transitions will be retrieved.",
@@ -81133,6 +81817,14 @@
         "service_desk",
         "requesttype"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "String to be used to filter the results.",
@@ -81287,6 +81979,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The starting index of the returned objects. Base index: 0. See the [Pagination](#pagination) section for more details.",
@@ -81683,6 +82383,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the service desk the customer list should be returned from. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -82342,6 +83050,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "name": "service_desk_id",
@@ -82523,6 +83239,14 @@
         "service_desk",
         "organization"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the service desk from which the organization list will be returned. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -82916,6 +83640,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "ID of the service desk whose queues will be returned. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -83212,6 +83944,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the service desk containing the queue to be queried. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -83386,6 +84126,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the service desk whose customer request types are to be returned. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -84799,6 +85547,14 @@
         "service_desk",
         "servicedesk"
       ],
+      "pagination": {
+        "items": [
+          "values"
+        ],
+        "kind": "offset",
+        "limit_param": "limit",
+        "offset_param": "start"
+      },
       "params": [
         {
           "docs": "The ID of the service desk whose customer request type groups are to be returned. This can alternatively be a [project identifier.](#project-identifiers)",
@@ -169063,6 +169819,61 @@
       ],
       "kind": "record",
       "name": "WorkspaceDataPolicy"
+    },
+    {
+      "fields": [
+        {
+          "name": "is_last",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "boolean"
+          },
+          "wire_name": "isLast"
+        },
+        {
+          "name": "max_results",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "integer"
+          },
+          "wire_name": "maxResults"
+        },
+        {
+          "name": "start_at",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "integer"
+          },
+          "wire_name": "startAt"
+        },
+        {
+          "name": "total",
+          "required": false,
+          "type": {
+            "kind": "primitive",
+            "scalar": "integer"
+          }
+        },
+        {
+          "name": "values",
+          "required": false,
+          "type": {
+            "item": {
+              "kind": "map",
+              "value": {
+                "kind": "primitive",
+                "scalar": "any"
+              }
+            },
+            "kind": "list"
+          }
+        }
+      ],
+      "kind": "record",
+      "name": "AgilePage"
     },
     {
       "closed": true,
