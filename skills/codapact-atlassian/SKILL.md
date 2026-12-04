@@ -39,10 +39,14 @@ Do not repeat these steps for every command in the same session.
   then run `uvx codapact-atlassian describe COMMAND` for its arguments before you first use
   it. Add `--schemas` when you need the output schema.
 - Commands outside your personas still run; switch personas when the task changes.
+- Pass `--slim` to drop links, avatars and icons from results, and `--all` (with `-o jsonl`)
+  to read every page of a list.
 - On a non-zero exit, read the error and its hint, and look the code up in `exit_codes`.
 
 ## Rules
 
+- When the task only reads, pass `--read-only`: the CLI then refuses any command that
+  changes data.
 - Before a command without the `read_only` trait, confirm with the user unless they asked
   for exactly that change. Use `--dry-run` to show what it would send.
 - Credentials come from the user. Never ask them to paste a secret into the chat; give them

@@ -19,15 +19,82 @@ sources:
       - group: {by: tag}
       - headers: {addAttachment: {X-Atlassian-Token: no-check}}
       - auth: {schemes: {basic: basic}}
+      - paginate: {style: cursor, operations: [search_issues], param: next_page_token, next: next_page_token, items: issues}
+      - paginate:   # startAt/maxResults pages of `values`
+          style: offset
+          param: start_at
+          limit_param: max_results
+          items: values
+          operations:
+            [get_custom_field_configuration, find_components_for_projects,
+             get_field_association_schemes, get_projects_with_field_schemes,
+             search_field_association_scheme_fields, search_field_association_scheme_projects,
+             get_dashboards_paginated, get_fields_paginated, get_trashed_fields_paginated,
+             get_field_project_associations, get_contexts_for_field, get_default_values,
+             get_context_default_values, get_issue_type_mappings_for_contexts,
+             get_project_context_mapping, get_options_for_context,
+             get_contexts_for_field_deprecated, get_screens_for_field,
+             get_all_issue_field_options, get_selectable_issue_field_options,
+             get_visible_issue_field_options, get_all_field_configurations,
+             get_field_configuration_items, get_all_field_configuration_schemes,
+             get_field_configuration_scheme_mappings,
+             get_field_configuration_scheme_project_mapping, get_filters_paginated,
+             bulk_get_groups, get_users_from_group, get_change_logs,
+             get_issue_security_level_members, get_all_issue_type_schemes,
+             get_issue_type_schemes_mapping, get_issue_type_scheme_for_projects,
+             get_issue_type_screen_schemes, get_issue_type_screen_scheme_mappings,
+             get_issue_type_screen_scheme_project_associations,
+             get_projects_for_issue_type_screen_scheme, get_precomputations, get_all_labels,
+             list_policies, search_projects, get_project_components_paginated,
+             get_project_versions_paginated, get_project_fields, get_screens,
+             get_screen_schemes, search, get_ui_modifications, bulk_get_users,
+             find_users_by_query, get_dynamic_webhooks_for_app,
+             get_workflow_transition_rule_configurations, get_workflows_paginated,
+             search_workflows, get_all_workflow_schemes]
   - name: agile
     type: openapi
     path: contracts/jira-software.json
     upstream: https://dac-static.atlassian.com/cloud/jira/software/swagger.v3.json
+    # Atlassian's contract declares the sprint state and board type filters as objects (Jira
+    # answers HTTP 400) and leaves most list responses without a schema.
+    patch:
+      - {"op": "test", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1sprint/get/parameters/3/name", "value": "state"}
+      - {"op": "replace", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1sprint/get/parameters/3/schema", "value": {"type": "string"}}
+      - {"op": "test", "path": "/paths/~1rest~1agile~11.0~1board/get/parameters/2/name", "value": "type"}
+      - {"op": "replace", "path": "/paths/~1rest~1agile~11.0~1board/get/parameters/2/schema", "value": {"type": "string"}}
+      - {"op": "add", "path": "/components/schemas/AgilePage", "value": {"type": "object", "properties": {"isLast": {"type": "boolean"}, "maxResults": {"type": "integer"}, "startAt": {"type": "integer"}, "total": {"type": "integer"}, "values": {"type": "array", "items": {"type": "object"}}}}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1epic/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/AgilePage"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1project/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/AgilePage"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1sprint/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/AgilePage"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1version/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/AgilePage"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1epic~1none~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1epic~1{epicId}~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1board~1{boardId}~1sprint~1{sprintId}~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1epic~1none~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1epic~1{epicIdOrKey}~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
+      - {"op": "add", "path": "/paths/~1rest~1agile~11.0~1sprint~1{sprintId}~1issue/get/responses/200/content/application~1json/schema", "value": {"$ref": "#/components/schemas/SearchResults"}}
     shape:
       - select: {include: ["/rest/agile/1.0/*"]}
       - server: {url: "https://your-site.atlassian.net"}
       - group: {by: tag}
       - auth: {schemes: {basic: basic}}
+      - paginate:
+          style: offset
+          param: start_at
+          limit_param: max_results
+          items: values
+          operations:
+            [get_all_boards, get_board_by_filter_id, get_all_quick_filters, get_epics,
+             get_projects, get_all_sprints, get_all_versions]
+      - paginate:
+          style: offset
+          param: start_at
+          limit_param: max_results
+          items: issues
+          operations:
+            [get_issues_for_backlog, get_issues_for_board, get_issues_without_epic_for_board,
+             get_board_issues_for_epic, get_board_issues_for_sprint, get_issues_without_epic,
+             get_issues_for_epic, get_issues_for_sprint]
   - name: service-desk
     type: openapi
     path: contracts/jira-service-management.json
@@ -48,6 +115,19 @@ sources:
       - server: {url: "https://your-site.atlassian.net"}
       - group: {by: tag}
       - auth: {schemes: {basic: basic}}
+      - paginate:   # start/limit pages of `values`
+          style: offset
+          param: start
+          limit_param: limit
+          items: values
+          operations:
+            [get_assets_workspaces, get_insight_workspaces, get_articles, get_organizations,
+             get_users_in_organization, get_customer_requests, get_approvals,
+             get_attachments_for_request, get_request_comments, get_comment_attachments,
+             get_request_participants, get_sla_information, get_customer_request_status,
+             get_customer_transitions, get_all_request_types, get_service_desks, get_customers,
+             get_queues, get_issues_in_queue, get_request_types, get_request_type_groups,
+             get_service_desk_articles, get_service_desk_organizations]
   - name: confluence
     type: openapi
     path: contracts/confluence-v2.json
@@ -81,6 +161,8 @@ cli:
   env_prefix: ATLASSIAN
   previous_programs: [codapact-jira, codapact-confluence]
   extensions: ["codapact_atlassian._docformat:extension"]
+  # --slim / ATLASSIAN_SLIM=1: links, avatars and icons repeated on every user, project and issue
+  slim: [self, avatarUrls, iconUrl, avatarId, expand, _expandable]
   skill: {path: skills/codapact-atlassian}
   auth:
     basic:
@@ -205,6 +287,25 @@ readme:
           `playwright install chromium`.
 
         Logins saved by `codapact-jira` or `codapact-confluence` keep working.
+    - title: Agents and scripts
+      body: |
+        - `--read-only` (or `ATLASSIAN_READ_ONLY=1`, or `"read_only": true` in the settings
+          file) refuses every command that changes data before anything is sent. Personas
+          only hide commands; this blocks them. `--dry-run` still shows the request.
+        - `--slim` (or `ATLASSIAN_SLIM=1`) drops `self` links, avatars, icons and `expand`
+          hints from results, which are a large part of Jira's issue and user payloads.
+        - `--all` fetches every page of a list command (`-o jsonl` streams it; `--max-items N`
+          stops early): Jira search and `startAt` lists, Jira Software boards, sprints, epics
+          and their issues, and Service Management lists.
+    - title: Teams
+      body: |
+        Every Teams command takes your organization ID, which no site or issue API returns.
+        Find it in the address of https://admin.atlassian.com (`/o/ORG_ID/...`), then set it
+        once in the settings file instead of passing it each time:
+
+        ```json
+        {"defaults": {"org_id": "ORG_ID"}}
+        ```
     - title: Coming from codapact-jira or codapact-confluence
       body: |
         Commands gain one word naming the product: `codapact-jira issues get` is now
