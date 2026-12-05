@@ -2,7 +2,7 @@
 name = "codapact-atlassian"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["codapact[keyring]>=0.21.1,<0.22"]
+dependencies = ["codapact[keyring]>=0.22.0,<0.23"]
 
 [project.scripts]
 codapact-atlassian = "codapact_atlassian.cli:main"

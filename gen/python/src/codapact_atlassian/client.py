@@ -765,6 +765,10 @@ class _ConfluenceAppPropertiesResource:
         """
         return cast('_t.GetForgeAppPropertiesResponse', self._runtime.call('get_forge_app_properties', call_args({'cursor': cursor, 'limit': limit})))
 
+    def list_iter(self, *, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.GetForgeAppPropertiesResponseResultsItem]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.GetForgeAppPropertiesResponseResultsItem]", self._runtime.paginate('get_forge_app_properties', call_args({'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def get(self, *, property_key: str) -> _t.GetForgeAppPropertyResponse:
         """
         Get a Forge app property by key.
@@ -807,6 +811,10 @@ class _ConfluenceAttachmentResource:
         """
         return cast('_t.GetAttachmentsResponse', self._runtime.call('get_attachments', call_args({'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit})))
 
+    def list_attachments_iter(self, *, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentBulk]:
+        """Iterate every item across pages of ``list_attachments``."""
+        return cast("Iterator[_t.AttachmentBulk]", self._runtime.paginate('get_attachments', call_args({'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit}), max_items=max_items))
+
     def get(self, *, id: str, version: int | Unset = UNSET, include_labels: bool | Unset = UNSET, include_properties: bool | Unset = UNSET, include_operations: bool | Unset = UNSET, include_versions: bool | Unset = UNSET, include_version: bool | Unset = UNSET, include_collaborators: bool | Unset = UNSET) -> _t.GetAttachmentByIdResponse:
         """
         Get attachment by id
@@ -848,6 +856,10 @@ class _ConfluenceAttachmentResource:
         """
         return cast('_t.GetBlogpostAttachmentsResponse', self._runtime.call('get_blogpost_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit})))
 
+    def list_blogpost_attachments_iter(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetBlogpostAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentBulk]:
+        """Iterate every item across pages of ``list_blogpost_attachments``."""
+        return cast("Iterator[_t.AttachmentBulk]", self._runtime.paginate('get_blogpost_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit}), max_items=max_items))
+
     def list_custom_content_attachments(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetCustomContentAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetCustomContentAttachmentsResponse:
         """
         Get attachments for custom content
@@ -859,6 +871,10 @@ class _ConfluenceAttachmentResource:
         Permission to view the content of the custom content and its corresponding space.
         """
         return cast('_t.GetCustomContentAttachmentsResponse', self._runtime.call('get_custom_content_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit})))
+
+    def list_custom_content_attachments_iter(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetCustomContentAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentBulk]:
+        """Iterate every item across pages of ``list_custom_content_attachments``."""
+        return cast("Iterator[_t.AttachmentBulk]", self._runtime.paginate('get_custom_content_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit}), max_items=max_items))
 
     def list_label_attachments(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetLabelAttachmentsResponse:
         """
@@ -872,6 +888,10 @@ class _ConfluenceAttachmentResource:
         """
         return cast('_t.GetLabelAttachmentsResponse', self._runtime.call('get_label_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_label_attachments_iter(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentBulk]:
+        """Iterate every item across pages of ``list_label_attachments``."""
+        return cast("Iterator[_t.AttachmentBulk]", self._runtime.paginate('get_label_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_page_attachments(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetPageAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetPageAttachmentsResponse:
         """
         Get attachments for page
@@ -883,6 +903,10 @@ class _ConfluenceAttachmentResource:
         Permission to view the content of the page and its corresponding space.
         """
         return cast('_t.GetPageAttachmentsResponse', self._runtime.call('get_page_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit})))
+
+    def list_page_attachments_iter(self, *, id: int, sort: _t.AttachmentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, status: builtins.list[_t.GetPageAttachmentsStatusItem] | Unset = UNSET, media_type: str | Unset = UNSET, filename: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentBulk]:
+        """Iterate every item across pages of ``list_page_attachments``."""
+        return cast("Iterator[_t.AttachmentBulk]", self._runtime.paginate('get_page_attachments', call_args({'id': id, 'sort': sort, 'cursor': cursor, 'status': status, 'media_type': media_type, 'filename': filename, 'limit': limit}), max_items=max_items))
 
     def get_thumbnail(self, *, id: str, version: int | Unset = UNSET, height: int | Unset = UNSET, width: int | Unset = UNSET) -> None:
         """
@@ -913,6 +937,10 @@ class _ConfluenceBlogPostResource:
         Only blog posts that the user has permission to view will be returned.
         """
         return cast('_t.GetBlogPostsResponse', self._runtime.call('get_blog_posts', call_args({'id': id, 'space_id': space_id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit})))
+
+    def list_blog_posts_iter(self, *, id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, sort: _t.BlogPostSortOrder | Unset = UNSET, status: builtins.list[_t.GetBlogPostsStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostBulk]:
+        """Iterate every item across pages of ``list_blog_posts``."""
+        return cast("Iterator[_t.BlogPostBulk]", self._runtime.paginate('get_blog_posts', call_args({'id': id, 'space_id': space_id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create(self, *, space_id: str, private: bool | Unset = UNSET, status: _t.CreateBlogPostBodyStatus | Unset = UNSET, title: str | Unset = UNSET, body: _t.CreateBlogPostBodyBody | Unset = UNSET, created_at: str | Unset = UNSET) -> _t.CreateBlogPostResponse:
         """
@@ -982,6 +1010,10 @@ class _ConfluenceBlogPostResource:
         """
         return cast('_t.GetLabelBlogPostsResponse', self._runtime.call('get_label_blog_posts', call_args({'id': id, 'space_id': space_id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_label_blog_posts_iter(self, *, id: int, space_id: builtins.list[int] | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.BlogPostSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostBulk]:
+        """Iterate every item across pages of ``list_label_blog_posts``."""
+        return cast("Iterator[_t.BlogPostBulk]", self._runtime.paginate('get_label_blog_posts', call_args({'id': id, 'space_id': space_id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def get_blog_posts_in_space(self, *, id: int, sort: _t.BlogPostSortOrder | Unset = UNSET, status: builtins.list[_t.GetBlogPostsInSpaceStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetBlogPostsInSpaceResponse:
         """
         Get blog posts in space
@@ -994,6 +1026,10 @@ class _ConfluenceBlogPostResource:
         Only blog posts that the user has permission to view will be returned.
         """
         return cast('_t.GetBlogPostsInSpaceResponse', self._runtime.call('get_blog_posts_in_space', call_args({'id': id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit})))
+
+    def get_blog_posts_in_space_iter(self, *, id: int, sort: _t.BlogPostSortOrder | Unset = UNSET, status: builtins.list[_t.GetBlogPostsInSpaceStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostBulk]:
+        """Iterate every item across pages of ``get_blog_posts_in_space``."""
+        return cast("Iterator[_t.BlogPostBulk]", self._runtime.paginate('get_blog_posts_in_space', call_args({'id': id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceChildrenResource:
     """Operations under ``confluence.children``."""
@@ -1030,6 +1066,10 @@ class _ConfluenceChildrenResource:
         """
         return cast('_t.GetWhiteboardDirectChildrenResponse', self._runtime.call('get_whiteboard_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def get_whiteboard_direct_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenResponse]:
+        """Iterate every item across pages of ``get_whiteboard_direct``."""
+        return cast("Iterator[_t.ChildrenResponse]", self._runtime.paginate('get_whiteboard_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def get_database_direct(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetDatabaseDirectChildrenResponse:
         """
         Get direct children of a database
@@ -1058,6 +1098,10 @@ class _ConfluenceChildrenResource:
         Only content that the user has permission to view will be returned.
         """
         return cast('_t.GetDatabaseDirectChildrenResponse', self._runtime.call('get_database_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def get_database_direct_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenResponse]:
+        """Iterate every item across pages of ``get_database_direct``."""
+        return cast("Iterator[_t.ChildrenResponse]", self._runtime.paginate('get_database_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
     def get_smart_link_direct(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetSmartLinkDirectChildrenResponse:
         """
@@ -1088,6 +1132,10 @@ class _ConfluenceChildrenResource:
         """
         return cast('_t.GetSmartLinkDirectChildrenResponse', self._runtime.call('get_smart_link_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def get_smart_link_direct_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenResponse]:
+        """Iterate every item across pages of ``get_smart_link_direct``."""
+        return cast("Iterator[_t.ChildrenResponse]", self._runtime.paginate('get_smart_link_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def get_folder_direct(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetFolderDirectChildrenResponse:
         """
         Get direct children of a folder
@@ -1117,6 +1165,10 @@ class _ConfluenceChildrenResource:
         """
         return cast('_t.GetFolderDirectChildrenResponse', self._runtime.call('get_folder_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def get_folder_direct_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenResponse]:
+        """Iterate every item across pages of ``get_folder_direct``."""
+        return cast("Iterator[_t.ChildrenResponse]", self._runtime.paginate('get_folder_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def list_child_pages(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetChildPagesResponse:
         """
         Get child pages
@@ -1132,6 +1184,10 @@ class _ConfluenceChildrenResource:
         """
         return cast('_t.GetChildPagesResponse', self._runtime.call('get_child_pages', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def list_child_pages_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildPage]:
+        """Iterate every item across pages of ``list_child_pages``."""
+        return cast("Iterator[_t.ChildPage]", self._runtime.paginate('get_child_pages', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def get_child_custom_content(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetChildCustomContentResponse:
         """
         Get child custom content
@@ -1144,6 +1200,10 @@ class _ConfluenceChildrenResource:
         Only custom content that the user has permission to view will be returned.
         """
         return cast('_t.GetChildCustomContentResponse', self._runtime.call('get_child_custom_content', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def get_child_custom_content_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildCustomContent]:
+        """Iterate every item across pages of ``get_child_custom_content``."""
+        return cast("Iterator[_t.ChildCustomContent]", self._runtime.paginate('get_child_custom_content', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
     def get_page_direct(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET) -> _t.GetPageDirectChildrenResponse:
         """
@@ -1173,6 +1233,10 @@ class _ConfluenceChildrenResource:
         Only content that the user has permission to view will be returned.
         """
         return cast('_t.GetPageDirectChildrenResponse', self._runtime.call('get_page_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def get_page_direct_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenResponse]:
+        """Iterate every item across pages of ``get_page_direct``."""
+        return cast("Iterator[_t.ChildrenResponse]", self._runtime.paginate('get_page_direct_children', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
 class _ConfluenceClassificationLevelResource:
     """Operations under ``confluence.classification_level``."""
@@ -1403,6 +1467,10 @@ class _ConfluenceCommentResource:
         """
         return cast('_t.GetAttachmentCommentsResponse', self._runtime.call('get_attachment_comments', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort, 'version': version})))
 
+    def list_attachment_comments_iter(self, *, id: str, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, version: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentCommentModel]:
+        """Iterate every item across pages of ``list_attachment_comments``."""
+        return cast("Iterator[_t.AttachmentCommentModel]", self._runtime.paginate('get_attachment_comments', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort, 'version': version}), max_items=max_items))
+
     def list_custom_content_comments(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET) -> _t.GetCustomContentCommentsResponse:
         """
         Get custom content comments
@@ -1416,6 +1484,10 @@ class _ConfluenceCommentResource:
         """
         return cast('_t.GetCustomContentCommentsResponse', self._runtime.call('get_custom_content_comments', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def list_custom_content_comments_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentCommentModel]:
+        """Iterate every item across pages of ``list_custom_content_comments``."""
+        return cast("Iterator[_t.CustomContentCommentModel]", self._runtime.paginate('get_custom_content_comments', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def list_page_footer_comments(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetPageFooterCommentsStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetPageFooterCommentsResponse:
         """
         Get footer comments for page
@@ -1427,6 +1499,10 @@ class _ConfluenceCommentResource:
         Permission to view the content of the page and its corresponding space.
         """
         return cast('_t.GetPageFooterCommentsResponse', self._runtime.call('get_page_footer_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_page_footer_comments_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetPageFooterCommentsStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageCommentModel]:
+        """Iterate every item across pages of ``list_page_footer_comments``."""
+        return cast("Iterator[_t.PageCommentModel]", self._runtime.paginate('get_page_footer_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def list_page_inline_comments(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetPageInlineCommentsStatusItem] | Unset = UNSET, resolution_status: builtins.list[_t.GetPageInlineCommentsResolutionStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetPageInlineCommentsResponse:
         """
@@ -1440,6 +1516,10 @@ class _ConfluenceCommentResource:
         """
         return cast('_t.GetPageInlineCommentsResponse', self._runtime.call('get_page_inline_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'resolution_status': resolution_status, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_page_inline_comments_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetPageInlineCommentsStatusItem] | Unset = UNSET, resolution_status: builtins.list[_t.GetPageInlineCommentsResolutionStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageInlineCommentModel]:
+        """Iterate every item across pages of ``list_page_inline_comments``."""
+        return cast("Iterator[_t.PageInlineCommentModel]", self._runtime.paginate('get_page_inline_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'resolution_status': resolution_status, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_blog_post_footer_comments(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetBlogPostFooterCommentsStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetBlogPostFooterCommentsResponse:
         """
         Get footer comments for blog post
@@ -1451,6 +1531,10 @@ class _ConfluenceCommentResource:
         Permission to view the content of the blog post and its corresponding space.
         """
         return cast('_t.GetBlogPostFooterCommentsResponse', self._runtime.call('get_blog_post_footer_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_blog_post_footer_comments_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetBlogPostFooterCommentsStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostCommentModel]:
+        """Iterate every item across pages of ``list_blog_post_footer_comments``."""
+        return cast("Iterator[_t.BlogPostCommentModel]", self._runtime.paginate('get_blog_post_footer_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def list_blog_post_inline_comments(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetBlogPostInlineCommentsStatusItem] | Unset = UNSET, resolution_status: builtins.list[_t.GetBlogPostInlineCommentsResolutionStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetBlogPostInlineCommentsResponse:
         """
@@ -1464,6 +1548,10 @@ class _ConfluenceCommentResource:
         """
         return cast('_t.GetBlogPostInlineCommentsResponse', self._runtime.call('get_blog_post_inline_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'resolution_status': resolution_status, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_blog_post_inline_comments_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, status: builtins.list[_t.GetBlogPostInlineCommentsStatusItem] | Unset = UNSET, resolution_status: builtins.list[_t.GetBlogPostInlineCommentsResolutionStatusItem] | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostInlineCommentModel]:
+        """Iterate every item across pages of ``list_blog_post_inline_comments``."""
+        return cast("Iterator[_t.BlogPostInlineCommentModel]", self._runtime.paginate('get_blog_post_inline_comments', call_args({'id': id, 'body_format': body_format, 'status': status, 'resolution_status': resolution_status, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_footer_comments(self, *, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetFooterCommentsResponse:
         """
         Get footer comments
@@ -1475,6 +1563,10 @@ class _ConfluenceCommentResource:
         Permission to view the content of the container and its corresponding space.
         """
         return cast('_t.GetFooterCommentsResponse', self._runtime.call('get_footer_comments', call_args({'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_footer_comments_iter(self, *, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.FooterCommentModel]:
+        """Iterate every item across pages of ``list_footer_comments``."""
+        return cast("Iterator[_t.FooterCommentModel]", self._runtime.paginate('get_footer_comments', call_args({'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_footer(self, *, blog_post_id: str | Unset = UNSET, page_id: str | Unset = UNSET, parent_comment_id: str | Unset = UNSET, attachment_id: str | Unset = UNSET, custom_content_id: str | Unset = UNSET, body: _t.CreateFooterCommentModelBody | Unset = UNSET) -> _t.CreateFooterCommentResponse:
         """
@@ -1538,6 +1630,10 @@ class _ConfluenceCommentResource:
         """
         return cast('_t.GetFooterCommentChildrenResponse', self._runtime.call('get_footer_comment_children', call_args({'id': id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def get_footer_children_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ChildrenCommentModel]:
+        """Iterate every item across pages of ``get_footer_children``."""
+        return cast("Iterator[_t.ChildrenCommentModel]", self._runtime.paginate('get_footer_comment_children', call_args({'id': id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_inline_comments(self, *, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetInlineCommentsResponse:
         """
         Get inline comments
@@ -1549,6 +1645,10 @@ class _ConfluenceCommentResource:
         Permission to view the content of the page and its corresponding space.
         """
         return cast('_t.GetInlineCommentsResponse', self._runtime.call('get_inline_comments', call_args({'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_inline_comments_iter(self, *, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.InlineCommentModel]:
+        """Iterate every item across pages of ``list_inline_comments``."""
+        return cast("Iterator[_t.InlineCommentModel]", self._runtime.paginate('get_inline_comments', call_args({'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_inline(self, *, blog_post_id: str | Unset = UNSET, page_id: str | Unset = UNSET, parent_comment_id: str | Unset = UNSET, body: _t.CreateInlineCommentModelBody | Unset = UNSET, inline_comment_properties: _t.CreateInlineCommentModelInlineCommentProperties | Unset = UNSET) -> _t.CreateInlineCommentResponse:
         """
@@ -1608,6 +1708,10 @@ class _ConfluenceCommentResource:
         Permission to view the content of the page and its corresponding space.
         """
         return cast('_t.GetInlineCommentChildrenResponse', self._runtime.call('get_inline_comment_children', call_args({'id': id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def get_inline_children_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.CommentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.InlineCommentChildrenModel]:
+        """Iterate every item across pages of ``get_inline_children``."""
+        return cast("Iterator[_t.InlineCommentChildrenModel]", self._runtime.paginate('get_inline_comment_children', call_args({'id': id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceContentResource:
     """Operations under ``confluence.content``."""
@@ -1757,6 +1861,10 @@ class _ConfluenceContentPermissionsResource:
         """
         return cast('_t.GetPagePermissionsResponse', self._runtime.call('get_page_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit})))
 
+    def list_page_permissions_iter(self, *, id: int, operation: _t.GetPagePermissionsOperation | Unset = UNSET, principal_type: _t.GetPagePermissionsPrincipalType | Unset = UNSET, principal_id: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentPermissionOutput]:
+        """Iterate every item across pages of ``list_page_permissions``."""
+        return cast("Iterator[_t.ContentPermissionOutput]", self._runtime.paginate('get_page_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def set_page_permissions(self, *, id: int, permissions: builtins.list[_t.OperationPermissionsInput], allow_self_lockout: bool | Unset = UNSET) -> _t.ContentPermissionsResponse:
         """
         Set page permissions
@@ -1813,6 +1921,10 @@ class _ConfluenceContentPermissionsResource:
         """
         return cast('_t.GetBlogPostPermissionsResponse', self._runtime.call('get_blog_post_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit})))
 
+    def list_blog_post_permissions_iter(self, *, id: int, operation: _t.GetBlogPostPermissionsOperation | Unset = UNSET, principal_type: _t.GetBlogPostPermissionsPrincipalType | Unset = UNSET, principal_id: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentPermissionOutput]:
+        """Iterate every item across pages of ``list_blog_post_permissions``."""
+        return cast("Iterator[_t.ContentPermissionOutput]", self._runtime.paginate('get_blog_post_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def set_blog_post_permissions(self, *, id: int, permissions: builtins.list[_t.OperationPermissionsInput], allow_self_lockout: bool | Unset = UNSET) -> _t.ContentPermissionsResponse:
         """
         Set blog post permissions
@@ -1861,6 +1973,10 @@ class _ConfluenceContentPermissionsResource:
         Permission to view the database.
         """
         return cast('_t.GetDatabasePermissionsResponse', self._runtime.call('get_database_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit})))
+
+    def list_database_permissions_iter(self, *, id: int, operation: _t.GetDatabasePermissionsOperation | Unset = UNSET, principal_type: _t.GetDatabasePermissionsPrincipalType | Unset = UNSET, principal_id: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentPermissionOutput]:
+        """Iterate every item across pages of ``list_database_permissions``."""
+        return cast("Iterator[_t.ContentPermissionOutput]", self._runtime.paginate('get_database_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def set_database_permissions(self, *, id: int, permissions: builtins.list[_t.OperationPermissionsInput], allow_self_lockout: bool | Unset = UNSET) -> _t.ContentPermissionsResponse:
         """
@@ -1911,6 +2027,10 @@ class _ConfluenceContentPermissionsResource:
         """
         return cast('_t.GetWhiteboardPermissionsResponse', self._runtime.call('get_whiteboard_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit})))
 
+    def list_whiteboard_permissions_iter(self, *, id: int, operation: _t.GetWhiteboardPermissionsOperation | Unset = UNSET, principal_type: _t.GetWhiteboardPermissionsPrincipalType | Unset = UNSET, principal_id: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentPermissionOutput]:
+        """Iterate every item across pages of ``list_whiteboard_permissions``."""
+        return cast("Iterator[_t.ContentPermissionOutput]", self._runtime.paginate('get_whiteboard_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def set_whiteboard_permissions(self, *, id: int, permissions: builtins.list[_t.OperationPermissionsInput], allow_self_lockout: bool | Unset = UNSET) -> _t.ContentPermissionsResponse:
         """
         Set whiteboard permissions
@@ -1959,6 +2079,10 @@ class _ConfluenceContentPermissionsResource:
         Permission to view the folder.
         """
         return cast('_t.GetFolderPermissionsResponse', self._runtime.call('get_folder_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit})))
+
+    def list_folder_permissions_iter(self, *, id: int, operation: _t.GetFolderPermissionsOperation | Unset = UNSET, principal_type: _t.GetFolderPermissionsPrincipalType | Unset = UNSET, principal_id: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentPermissionOutput]:
+        """Iterate every item across pages of ``list_folder_permissions``."""
+        return cast("Iterator[_t.ContentPermissionOutput]", self._runtime.paginate('get_folder_permissions', call_args({'id': id, 'operation': operation, 'principal_type': principal_type, 'principal_id': principal_id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def set_folder_permissions(self, *, id: int, permissions: builtins.list[_t.OperationPermissionsInput], allow_self_lockout: bool | Unset = UNSET) -> _t.ContentPermissionsResponse:
         """
@@ -2013,6 +2137,10 @@ class _ConfluenceContentPropertiesResource:
         Permission to view the attachment.
         """
         return cast('_t.GetAttachmentContentPropertiesResponse', self._runtime.call('get_attachment_content_properties', call_args({'attachment_id': attachment_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_attachment_iter(self, *, attachment_id: str, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_attachment``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_attachment_content_properties', call_args({'attachment_id': attachment_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_attachment_property(self, *, attachment_id: str, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
@@ -2069,6 +2197,10 @@ class _ConfluenceContentPropertiesResource:
         """
         return cast('_t.GetBlogpostContentPropertiesResponse', self._runtime.call('get_blogpost_content_properties', call_args({'blogpost_id': blogpost_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_blogpost_iter(self, *, blogpost_id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_blogpost``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_blogpost_content_properties', call_args({'blogpost_id': blogpost_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def create_blogpost_property(self, *, blogpost_id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
         Create content property for blog post
@@ -2123,6 +2255,10 @@ class _ConfluenceContentPropertiesResource:
         Permission to view the custom content.
         """
         return cast('_t.GetCustomContentContentPropertiesResponse', self._runtime.call('get_custom_content_content_properties', call_args({'custom_content_id': custom_content_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_custom_content_iter(self, *, custom_content_id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_custom_content``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_custom_content_content_properties', call_args({'custom_content_id': custom_content_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create(self, *, custom_content_id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
@@ -2179,6 +2315,10 @@ class _ConfluenceContentPropertiesResource:
         """
         return cast('_t.GetPageContentPropertiesResponse', self._runtime.call('get_page_content_properties', call_args({'page_id': page_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_page_iter(self, *, page_id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_page``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_page_content_properties', call_args({'page_id': page_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def create_page_property(self, *, page_id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
         Create content property for page
@@ -2233,6 +2373,10 @@ class _ConfluenceContentPropertiesResource:
         Permission to view the whiteboard.
         """
         return cast('_t.GetWhiteboardContentPropertiesResponse', self._runtime.call('get_whiteboard_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_whiteboard_iter(self, *, id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_whiteboard``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_whiteboard_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_whiteboard_property(self, *, id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
@@ -2289,6 +2433,10 @@ class _ConfluenceContentPropertiesResource:
         """
         return cast('_t.GetDatabaseContentPropertiesResponse', self._runtime.call('get_database_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_database_iter(self, *, id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_database``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_database_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def create_database_property(self, *, id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
         Create content property for database
@@ -2343,6 +2491,10 @@ class _ConfluenceContentPropertiesResource:
         Permission to view the Smart Link in the content tree.
         """
         return cast('_t.GetSmartLinkContentPropertiesResponse', self._runtime.call('get_smart_link_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_smart_link_iter(self, *, id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_smart_link``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_smart_link_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_smart_link_property(self, *, id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
@@ -2399,6 +2551,10 @@ class _ConfluenceContentPropertiesResource:
         """
         return cast('_t.GetFolderContentPropertiesResponse', self._runtime.call('get_folder_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_folder_iter(self, *, id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_folder``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_folder_content_properties', call_args({'id': id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def create_folder_property(self, *, id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
         Create content property for folder
@@ -2453,6 +2609,10 @@ class _ConfluenceContentPropertiesResource:
         Permission to view the comment.
         """
         return cast('_t.GetCommentContentPropertiesResponse', self._runtime.call('get_comment_content_properties', call_args({'comment_id': comment_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_comment_iter(self, *, comment_id: int, key: str | Unset = UNSET, sort: _t.ContentPropertySortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ContentProperty]:
+        """Iterate every item across pages of ``list_comment``."""
+        return cast("Iterator[_t.ContentProperty]", self._runtime.paginate('get_comment_content_properties', call_args({'comment_id': comment_id, 'key': key, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create_comment_property(self, *, comment_id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.ContentProperty:
         """
@@ -2516,6 +2676,10 @@ class _ConfluenceCustomContentResource:
         """
         return cast('_t.GetCustomContentByTypeInBlogPostResponse', self._runtime.call('get_custom_content_by_type_in_blog_post', call_args({'id': id, 'type': type_, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format})))
 
+    def get_by_type_in_blog_post_iter(self, *, id: int, type_: str, sort: _t.CustomContentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentBulk]:
+        """Iterate every item across pages of ``get_by_type_in_blog_post``."""
+        return cast("Iterator[_t.CustomContentBulk]", self._runtime.paginate('get_custom_content_by_type_in_blog_post', call_args({'id': id, 'type': type_, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format}), max_items=max_items))
+
     def get_by_type(self, *, type_: str, id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, sort: _t.CustomContentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET) -> _t.GetCustomContentByTypeResponse:
         """
         Get custom content by type
@@ -2527,6 +2691,10 @@ class _ConfluenceCustomContentResource:
         Permission to view the custom content, the container of the custom content, and the corresponding space (if different from the container).
         """
         return cast('_t.GetCustomContentByTypeResponse', self._runtime.call('get_custom_content_by_type', call_args({'type': type_, 'id': id, 'space_id': space_id, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format})))
+
+    def get_by_type_iter(self, *, type_: str, id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, sort: _t.CustomContentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentBulk]:
+        """Iterate every item across pages of ``get_by_type``."""
+        return cast("Iterator[_t.CustomContentBulk]", self._runtime.paginate('get_custom_content_by_type', call_args({'type': type_, 'id': id, 'space_id': space_id, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format}), max_items=max_items))
 
     def create(self, *, type_: str, title: str, body: _t.CreateCustomContentBodyBody, status: _t.CreateCustomContentBodyStatus | Unset = UNSET, space_id: str | Unset = UNSET, page_id: str | Unset = UNSET, blog_post_id: str | Unset = UNSET, custom_content_id: str | Unset = UNSET) -> _t.CreateCustomContentResponse:
         """
@@ -2595,6 +2763,10 @@ class _ConfluenceCustomContentResource:
         """
         return cast('_t.GetCustomContentByTypeInPageResponse', self._runtime.call('get_custom_content_by_type_in_page', call_args({'id': id, 'type': type_, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format})))
 
+    def get_by_type_in_page_iter(self, *, id: int, type_: str, sort: _t.CustomContentSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentBulk]:
+        """Iterate every item across pages of ``get_by_type_in_page``."""
+        return cast("Iterator[_t.CustomContentBulk]", self._runtime.paginate('get_custom_content_by_type_in_page', call_args({'id': id, 'type': type_, 'sort': sort, 'cursor': cursor, 'limit': limit, 'body_format': body_format}), max_items=max_items))
+
     def get_by_type_in_space(self, *, id: int, type_: str, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET) -> _t.GetCustomContentByTypeInSpaceResponse:
         """
         Get custom content by type in space
@@ -2606,6 +2778,10 @@ class _ConfluenceCustomContentResource:
         Permission to view the custom content and the corresponding space.
         """
         return cast('_t.GetCustomContentByTypeInSpaceResponse', self._runtime.call('get_custom_content_by_type_in_space', call_args({'id': id, 'type': type_, 'cursor': cursor, 'limit': limit, 'body_format': body_format})))
+
+    def get_by_type_in_space_iter(self, *, id: int, type_: str, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentBulk]:
+        """Iterate every item across pages of ``get_by_type_in_space``."""
+        return cast("Iterator[_t.CustomContentBulk]", self._runtime.paginate('get_custom_content_by_type_in_space', call_args({'id': id, 'type': type_, 'cursor': cursor, 'limit': limit, 'body_format': body_format}), max_items=max_items))
 
 class _ConfluenceDataPoliciesResource:
     """Operations under ``confluence.data_policies``."""
@@ -2638,6 +2814,10 @@ class _ConfluenceDataPoliciesResource:
         Only spaces that the app has permission to view will be returned.
         """
         return cast('_t.GetDataPolicySpacesResponse', self._runtime.call('get_data_policy_spaces', call_args({'ids': ids, 'keys': keys, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_spaces_iter(self, *, ids: builtins.list[int] | Unset = UNSET, keys: builtins.list[str] | Unset = UNSET, sort: _t.SpaceSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DataPolicySpace]:
+        """Iterate every item across pages of ``list_spaces``."""
+        return cast("Iterator[_t.DataPolicySpace]", self._runtime.paginate('get_data_policy_spaces', call_args({'ids': ids, 'keys': keys, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceDatabaseResource:
     """Operations under ``confluence.database``."""
@@ -2698,6 +2878,10 @@ class _ConfluenceDatabaseResource:
         """
         return cast('_t.DatabaseFieldListResponse', self._runtime.call('get_database_fields', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match})))
 
+    def list_fields_iter(self, *, id: str, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, if_none_match: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DatabaseField]:
+        """Iterate every item across pages of ``list_fields``."""
+        return cast("Iterator[_t.DatabaseField]", self._runtime.paginate('get_database_fields', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match}), max_items=max_items))
+
     def list_views(self, *, id: str, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, if_none_match: str | Unset = UNSET) -> _t.DatabaseViewListResponse:
         """
         Get views for database
@@ -2714,6 +2898,10 @@ class _ConfluenceDatabaseResource:
         Permission to view the database and its corresponding space.
         """
         return cast('_t.DatabaseViewListResponse', self._runtime.call('get_database_views', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match})))
+
+    def list_views_iter(self, *, id: str, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, if_none_match: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DatabaseView]:
+        """Iterate every item across pages of ``list_views``."""
+        return cast("Iterator[_t.DatabaseView]", self._runtime.paginate('get_database_views', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match}), max_items=max_items))
 
     def list_entries(self, *, id: str, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, if_none_match: str | Unset = UNSET, sort: str | Unset = UNSET, filter: builtins.dict[str, Any] | Unset = UNSET) -> _t.DatabaseEntryListResponse:
         """
@@ -2747,6 +2935,10 @@ class _ConfluenceDatabaseResource:
         Permission to view the database and its corresponding space.
         """
         return cast('_t.DatabaseEntryListResponse', self._runtime.call('get_database_entries', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match, 'sort': sort, 'filter': filter})))
+
+    def list_entries_iter(self, *, id: str, limit: int | Unset = UNSET, cursor: str | Unset = UNSET, if_none_match: str | Unset = UNSET, sort: str | Unset = UNSET, filter: builtins.dict[str, Any] | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DatabaseEntry]:
+        """Iterate every item across pages of ``list_entries``."""
+        return cast("Iterator[_t.DatabaseEntry]", self._runtime.paginate('get_database_entries', call_args({'id': id, 'limit': limit, 'cursor': cursor, 'if_none_match': if_none_match, 'sort': sort, 'filter': filter}), max_items=max_items))
 
     def get_entry(self, *, id: str, entry_id: str, if_none_match: str | Unset = UNSET) -> _t.DatabaseEntrySingleResponse:
         """
@@ -2801,6 +2993,10 @@ class _ConfluenceDescendantsResource:
         """
         return cast('_t.GetWhiteboardDescendantsResponse', self._runtime.call('get_whiteboard_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor})))
 
+    def list_whiteboard_iter(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DescendantsResponse]:
+        """Iterate every item across pages of ``list_whiteboard``."""
+        return cast("Iterator[_t.DescendantsResponse]", self._runtime.paginate('get_whiteboard_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor}), max_items=max_items))
+
     def list_database(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.GetDatabaseDescendantsResponse:
         """
         Get descendants of a database
@@ -2831,6 +3027,10 @@ class _ConfluenceDescendantsResource:
         Permission to view the database and its corresponding space
         """
         return cast('_t.GetDatabaseDescendantsResponse', self._runtime.call('get_database_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor})))
+
+    def list_database_iter(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DescendantsResponse]:
+        """Iterate every item across pages of ``list_database``."""
+        return cast("Iterator[_t.DescendantsResponse]", self._runtime.paginate('get_database_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor}), max_items=max_items))
 
     def list_smart_link(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.GetSmartLinkDescendantsResponse:
         """
@@ -2864,6 +3064,10 @@ class _ConfluenceDescendantsResource:
         """
         return cast('_t.GetSmartLinkDescendantsResponse', self._runtime.call('get_smart_link_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor})))
 
+    def list_smart_link_iter(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DescendantsResponse]:
+        """Iterate every item across pages of ``list_smart_link``."""
+        return cast("Iterator[_t.DescendantsResponse]", self._runtime.paginate('get_smart_link_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor}), max_items=max_items))
+
     def list_folder(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.GetFolderDescendantsResponse:
         """
         Get descendants of folder
@@ -2895,6 +3099,10 @@ class _ConfluenceDescendantsResource:
         """
         return cast('_t.GetFolderDescendantsResponse', self._runtime.call('get_folder_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor})))
 
+    def list_folder_iter(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DescendantsResponse]:
+        """Iterate every item across pages of ``list_folder``."""
+        return cast("Iterator[_t.DescendantsResponse]", self._runtime.paginate('get_folder_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor}), max_items=max_items))
+
     def list_page(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET) -> _t.GetPageDescendantsResponse:
         """
         Get descendants of page
@@ -2925,6 +3133,10 @@ class _ConfluenceDescendantsResource:
         Permission to view the page and its corresponding space
         """
         return cast('_t.GetPageDescendantsResponse', self._runtime.call('get_page_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor})))
+
+    def list_page_iter(self, *, id: int, limit: int | Unset = UNSET, depth: int | Unset = UNSET, cursor: str | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.DescendantsResponse]:
+        """Iterate every item across pages of ``list_page``."""
+        return cast("Iterator[_t.DescendantsResponse]", self._runtime.paginate('get_page_descendants', call_args({'id': id, 'limit': limit, 'depth': depth, 'cursor': cursor}), max_items=max_items))
 
 class _ConfluenceFolderResource:
     """Operations under ``confluence.folder``."""
@@ -2987,6 +3199,10 @@ class _ConfluenceLabelResource:
         """
         return cast('_t.GetAttachmentLabelsResponse', self._runtime.call('get_attachment_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_attachment_labels_iter(self, *, id: int, prefix: _t.GetAttachmentLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_attachment_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_attachment_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_blog_post_labels(self, *, id: int, prefix: _t.GetBlogPostLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetBlogPostLabelsResponse:
         """
         Get labels for blog post
@@ -2999,6 +3215,10 @@ class _ConfluenceLabelResource:
         Only labels that the user has permission to view will be returned.
         """
         return cast('_t.GetBlogPostLabelsResponse', self._runtime.call('get_blog_post_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_blog_post_labels_iter(self, *, id: int, prefix: _t.GetBlogPostLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_blog_post_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_blog_post_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def list_custom_content_labels(self, *, id: int, prefix: _t.GetCustomContentLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetCustomContentLabelsResponse:
         """
@@ -3013,6 +3233,10 @@ class _ConfluenceLabelResource:
         """
         return cast('_t.GetCustomContentLabelsResponse', self._runtime.call('get_custom_content_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_custom_content_labels_iter(self, *, id: int, prefix: _t.GetCustomContentLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_custom_content_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_custom_content_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_labels(self, *, label_id: builtins.list[int] | Unset = UNSET, prefix: builtins.list[str] | Unset = UNSET, cursor: str | Unset = UNSET, sort: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetLabelsResponse:
         """
         Get labels
@@ -3025,6 +3249,10 @@ class _ConfluenceLabelResource:
         Only labels that the user has permission to view will be returned.
         """
         return cast('_t.GetLabelsResponse', self._runtime.call('get_labels', call_args({'label_id': label_id, 'prefix': prefix, 'cursor': cursor, 'sort': sort, 'limit': limit})))
+
+    def list_labels_iter(self, *, label_id: builtins.list[int] | Unset = UNSET, prefix: builtins.list[str] | Unset = UNSET, cursor: str | Unset = UNSET, sort: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_labels', call_args({'label_id': label_id, 'prefix': prefix, 'cursor': cursor, 'sort': sort, 'limit': limit}), max_items=max_items))
 
     def list_page_labels(self, *, id: int, prefix: _t.GetPageLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetPageLabelsResponse:
         """
@@ -3039,6 +3267,10 @@ class _ConfluenceLabelResource:
         """
         return cast('_t.GetPageLabelsResponse', self._runtime.call('get_page_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_page_labels_iter(self, *, id: int, prefix: _t.GetPageLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_page_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_page_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_space_labels(self, *, id: int, prefix: _t.GetSpaceLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetSpaceLabelsResponse:
         """
         Get labels for space
@@ -3052,6 +3284,10 @@ class _ConfluenceLabelResource:
         """
         return cast('_t.GetSpaceLabelsResponse', self._runtime.call('get_space_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_space_labels_iter(self, *, id: int, prefix: _t.GetSpaceLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_space_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_space_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_space_content_labels(self, *, id: int, prefix: _t.GetSpaceContentLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetSpaceContentLabelsResponse:
         """
         Get labels for space content
@@ -3064,6 +3300,10 @@ class _ConfluenceLabelResource:
         Only labels that the user has permission to view will be returned.
         """
         return cast('_t.GetSpaceContentLabelsResponse', self._runtime.call('get_space_content_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit})))
+
+    def list_space_content_labels_iter(self, *, id: int, prefix: _t.GetSpaceContentLabelsPrefix | Unset = UNSET, sort: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceLabel]:
+        """Iterate every item across pages of ``list_space_content_labels``."""
+        return cast("Iterator[_t.ConfluenceLabel]", self._runtime.paginate('get_space_content_labels', call_args({'id': id, 'prefix': prefix, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceLikeResource:
     """Operations under ``confluence.like``."""
@@ -3093,6 +3333,10 @@ class _ConfluenceLikeResource:
         """
         return cast('_t.GetBlogPostLikeUsersResponse', self._runtime.call('get_blog_post_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit})))
 
+    def list_blog_post_users_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Like]:
+        """Iterate every item across pages of ``list_blog_post_users``."""
+        return cast("Iterator[_t.Like]", self._runtime.paginate('get_blog_post_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def get_page_count(self, *, id: int) -> _t.GetPageLikeCountResponse:
         """
         Get like count for page
@@ -3114,6 +3358,10 @@ class _ConfluenceLikeResource:
         Permission to view the content of the page and its corresponding space.
         """
         return cast('_t.GetPageLikeUsersResponse', self._runtime.call('get_page_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit})))
+
+    def list_page_users_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Like]:
+        """Iterate every item across pages of ``list_page_users``."""
+        return cast("Iterator[_t.Like]", self._runtime.paginate('get_page_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def get_footer_count(self, *, id: int) -> _t.GetFooterLikeCountResponse:
         """
@@ -3137,6 +3385,10 @@ class _ConfluenceLikeResource:
         """
         return cast('_t.GetFooterLikeUsersResponse', self._runtime.call('get_footer_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit})))
 
+    def list_footer_users_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Like]:
+        """Iterate every item across pages of ``list_footer_users``."""
+        return cast("Iterator[_t.Like]", self._runtime.paginate('get_footer_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def get_inline_count(self, *, id: int) -> _t.GetInlineLikeCountResponse:
         """
         Get like count for inline comment
@@ -3158,6 +3410,10 @@ class _ConfluenceLikeResource:
         Permission to view the content of the page/blogpost and its corresponding space.
         """
         return cast('_t.GetInlineLikeUsersResponse', self._runtime.call('get_inline_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit})))
+
+    def list_inline_users_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Like]:
+        """Iterate every item across pages of ``list_inline_users``."""
+        return cast("Iterator[_t.Like]", self._runtime.paginate('get_inline_like_users', call_args({'id': id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceOperationResource:
     """Operations under ``confluence.operation``."""
@@ -3304,6 +3560,10 @@ class _ConfluencePageResource:
         """
         return cast('_t.GetLabelPagesResponse', self._runtime.call('get_label_pages', call_args({'id': id, 'space_id': space_id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit})))
 
+    def list_label_pages_iter(self, *, id: int, space_id: builtins.list[int] | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, sort: _t.PageSortOrder | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageBulk]:
+        """Iterate every item across pages of ``list_label_pages``."""
+        return cast("Iterator[_t.PageBulk]", self._runtime.paginate('get_label_pages', call_args({'id': id, 'space_id': space_id, 'body_format': body_format, 'sort': sort, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list_pages(self, *, id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, sort: _t.PageSortOrder | Unset = UNSET, status: builtins.list[_t.GetPagesStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, subtype: _t.GetPagesSubtype | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetPagesResponse:
         """
         Get pages
@@ -3316,6 +3576,10 @@ class _ConfluencePageResource:
         Only pages that the user has permission to view will be returned.
         """
         return cast('_t.GetPagesResponse', self._runtime.call('get_pages', call_args({'id': id, 'space_id': space_id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'subtype': subtype, 'cursor': cursor, 'limit': limit})))
+
+    def list_pages_iter(self, *, id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, sort: _t.PageSortOrder | Unset = UNSET, status: builtins.list[_t.GetPagesStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, subtype: _t.GetPagesSubtype | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageBulk]:
+        """Iterate every item across pages of ``list_pages``."""
+        return cast("Iterator[_t.PageBulk]", self._runtime.paginate('get_pages', call_args({'id': id, 'space_id': space_id, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'subtype': subtype, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create(self, *, space_id: str, embedded: bool | Unset = UNSET, private: bool | Unset = UNSET, root_level: bool | Unset = UNSET, status: _t.CreatePageBodyStatus | Unset = UNSET, title: str | Unset = UNSET, parent_id: str | Unset = UNSET, body: _t.CreatePageBodyBody | Unset = UNSET, subtype: _t.CreatePageBodySubtype | Unset = UNSET) -> _t.CreatePageResponse:
         """
@@ -3400,6 +3664,10 @@ class _ConfluencePageResource:
         Only pages that the user has permission to view will be returned.
         """
         return cast('_t.GetPagesInSpaceResponse', self._runtime.call('get_pages_in_space', call_args({'id': id, 'depth': depth, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit})))
+
+    def get_pages_in_space_iter(self, *, id: int, depth: _t.GetPagesInSpaceDepth | Unset = UNSET, sort: _t.PageSortOrder | Unset = UNSET, status: builtins.list[_t.GetPagesInSpaceStatusItem] | Unset = UNSET, title: str | Unset = UNSET, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageBulk]:
+        """Iterate every item across pages of ``get_pages_in_space``."""
+        return cast("Iterator[_t.PageBulk]", self._runtime.paginate('get_pages_in_space', call_args({'id': id, 'depth': depth, 'sort': sort, 'status': status, 'title': title, 'body_format': body_format, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceRedactionsResource:
     """Operations under ``confluence.redactions``."""
@@ -3566,6 +3834,10 @@ class _ConfluenceSpaceResource:
         """
         return cast('_t.GetSpacesResponse', self._runtime.call('get_spaces', call_args({'ids': ids, 'keys': keys, 'type': type_, 'status': status, 'labels': labels, 'favorited_by': favorited_by, 'not_favorited_by': not_favorited_by, 'sort': sort, 'description_format': description_format, 'include_icon': include_icon, 'cursor': cursor, 'limit': limit})))
 
+    def list_spaces_iter(self, *, ids: builtins.list[int] | Unset = UNSET, keys: builtins.list[str] | Unset = UNSET, type_: _t.GetSpacesType | Unset = UNSET, status: _t.GetSpacesStatus | Unset = UNSET, labels: builtins.list[str] | Unset = UNSET, favorited_by: str | Unset = UNSET, not_favorited_by: str | Unset = UNSET, sort: _t.SpaceSortOrder | Unset = UNSET, description_format: _t.SpaceDescriptionBodyRepresentation | Unset = UNSET, include_icon: bool | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SpaceBulk]:
+        """Iterate every item across pages of ``list_spaces``."""
+        return cast("Iterator[_t.SpaceBulk]", self._runtime.paginate('get_spaces', call_args({'ids': ids, 'keys': keys, 'type': type_, 'status': status, 'labels': labels, 'favorited_by': favorited_by, 'not_favorited_by': not_favorited_by, 'sort': sort, 'description_format': description_format, 'include_icon': include_icon, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def create(self, *, name: str, key: str | Unset = UNSET, alias: str | Unset = UNSET, description: _t.CreateSpaceBodyDescription | Unset = UNSET, role_assignments: builtins.list[_t.CreateSpaceBodyRoleAssignmentsItem] | Unset = UNSET, copy_space_access_configuration: int | Unset = UNSET, create_private_space: bool | Unset = UNSET, template_key: str | Unset = UNSET) -> _t.CreateSpaceResponse:
         """
         Create space
@@ -3685,6 +3957,10 @@ class _ConfluenceSpacePermissionsResource:
         """
         return cast('_t.GetSpacePermissionsAssignmentsResponse', self._runtime.call('get_space_permissions_assignments', call_args({'id': id, 'cursor': cursor, 'limit': limit})))
 
+    def list_assignments_iter(self, *, id: int, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SpacePermissionAssignment]:
+        """Iterate every item across pages of ``list_assignments``."""
+        return cast("Iterator[_t.SpacePermissionAssignment]", self._runtime.paginate('get_space_permissions_assignments', call_args({'id': id, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def list(self, *, cursor: str | Unset = UNSET, limit: int | Unset = UNSET) -> _t.GetAvailableSpacePermissionsResponse:
         """
         Get available space permissions
@@ -3697,6 +3973,10 @@ class _ConfluenceSpacePermissionsResource:
         Permission to access the Confluence site.
         """
         return cast('_t.GetAvailableSpacePermissionsResponse', self._runtime.call('get_available_space_permissions', call_args({'cursor': cursor, 'limit': limit})))
+
+    def list_iter(self, *, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.ConfluenceSpacePermission]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.ConfluenceSpacePermission]", self._runtime.paginate('get_available_space_permissions', call_args({'cursor': cursor, 'limit': limit}), max_items=max_items))
 
 class _ConfluenceSpacePropertiesResource:
     """Operations under ``confluence.space_properties``."""
@@ -3716,6 +3996,10 @@ class _ConfluenceSpacePropertiesResource:
         Permission to access the Confluence site ('Can use' global permission) and 'View' permission for the space.
         """
         return cast('_t.GetSpacePropertiesResponse', self._runtime.call('get_space_properties', call_args({'space_id': space_id, 'key': key, 'cursor': cursor, 'limit': limit})))
+
+    def list_iter(self, *, space_id: int, key: str | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SpaceProperty]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.SpaceProperty]", self._runtime.paginate('get_space_properties', call_args({'space_id': space_id, 'key': key, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create(self, *, space_id: int, key: str | Unset = UNSET, value: Any | Unset = UNSET) -> _t.SpaceProperty:
         """
@@ -3779,6 +4063,10 @@ class _ConfluenceSpaceRolesResource:
         Permission to access the Confluence site; if requesting a certain space's roles, permission to view the space.
         """
         return cast('_t.GetAvailableSpaceRolesResponse', self._runtime.call('get_available_space_roles', call_args({'space_id': space_id, 'role_type': role_type, 'principal_id': principal_id, 'principal_type': principal_type, 'cursor': cursor, 'limit': limit})))
+
+    def list_iter(self, *, space_id: str | Unset = UNSET, role_type: str | Unset = UNSET, principal_id: str | Unset = UNSET, principal_type: _t.PrincipalType | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SpaceRole]:
+        """Iterate every item across pages of ``list``."""
+        return cast("Iterator[_t.SpaceRole]", self._runtime.paginate('get_available_space_roles', call_args({'space_id': space_id, 'role_type': role_type, 'principal_id': principal_id, 'principal_type': principal_type, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def create(self, *, name: str, description: str, space_permissions: builtins.list[str]) -> _t.SpaceRole:
         """
@@ -3858,6 +4146,10 @@ class _ConfluenceSpaceRolesResource:
         """
         return cast('_t.GetSpaceRoleAssignmentsResponse', self._runtime.call('get_space_role_assignments', call_args({'id': id, 'role_id': role_id, 'role_type': role_type, 'principal_id': principal_id, 'principal_type': principal_type, 'cursor': cursor, 'limit': limit})))
 
+    def list_assignments_iter(self, *, id: int, role_id: str | Unset = UNSET, role_type: str | Unset = UNSET, principal_id: str | Unset = UNSET, principal_type: _t.PrincipalType | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.SpaceRoleAssignment]:
+        """Iterate every item across pages of ``list_assignments``."""
+        return cast("Iterator[_t.SpaceRoleAssignment]", self._runtime.paginate('get_space_role_assignments', call_args({'id': id, 'role_id': role_id, 'role_type': role_type, 'principal_id': principal_id, 'principal_type': principal_type, 'cursor': cursor, 'limit': limit}), max_items=max_items))
+
     def set_assignments(self, *, id: int, body: builtins.list[_t.SetSpaceRoleAssignmentsBodyItem]) -> _t.SetSpaceRoleAssignmentsResponse:
         """
         Set space role assignments
@@ -3890,6 +4182,10 @@ class _ConfluenceTaskResource:
         Only tasks that the user has permission to view will be returned.
         """
         return cast('_t.GetTasksResponse', self._runtime.call('get_tasks', call_args({'body_format': body_format, 'include_blank_tasks': include_blank_tasks, 'status': status, 'task_id': task_id, 'space_id': space_id, 'page_id': page_id, 'blogpost_id': blogpost_id, 'created_by': created_by, 'assigned_to': assigned_to, 'completed_by': completed_by, 'created_at_from': created_at_from, 'created_at_to': created_at_to, 'due_at_from': due_at_from, 'due_at_to': due_at_to, 'completed_at_from': completed_at_from, 'completed_at_to': completed_at_to, 'cursor': cursor, 'limit': limit})))
+
+    def list_tasks_iter(self, *, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, include_blank_tasks: bool | Unset = UNSET, status: _t.GetTasksStatus | Unset = UNSET, task_id: builtins.list[int] | Unset = UNSET, space_id: builtins.list[int] | Unset = UNSET, page_id: builtins.list[int] | Unset = UNSET, blogpost_id: builtins.list[int] | Unset = UNSET, created_by: builtins.list[str] | Unset = UNSET, assigned_to: builtins.list[str] | Unset = UNSET, completed_by: builtins.list[str] | Unset = UNSET, created_at_from: int | Unset = UNSET, created_at_to: int | Unset = UNSET, due_at_from: int | Unset = UNSET, due_at_to: int | Unset = UNSET, completed_at_from: int | Unset = UNSET, completed_at_to: int | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.Task]:
+        """Iterate every item across pages of ``list_tasks``."""
+        return cast("Iterator[_t.Task]", self._runtime.paginate('get_tasks', call_args({'body_format': body_format, 'include_blank_tasks': include_blank_tasks, 'status': status, 'task_id': task_id, 'space_id': space_id, 'page_id': page_id, 'blogpost_id': blogpost_id, 'created_by': created_by, 'assigned_to': assigned_to, 'completed_by': completed_by, 'created_at_from': created_at_from, 'created_at_to': created_at_to, 'due_at_from': due_at_from, 'due_at_to': due_at_to, 'completed_at_from': completed_at_from, 'completed_at_to': completed_at_to, 'cursor': cursor, 'limit': limit}), max_items=max_items))
 
     def get(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET) -> _t.Task:
         """
@@ -3974,6 +4270,10 @@ class _ConfluenceVersionResource:
         """
         return cast('_t.GetAttachmentVersionsResponse', self._runtime.call('get_attachment_versions', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def list_attachment_versions_iter(self, *, id: str, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.AttachmentVersion]:
+        """Iterate every item across pages of ``list_attachment_versions``."""
+        return cast("Iterator[_t.AttachmentVersion]", self._runtime.paginate('get_attachment_versions', call_args({'id': id, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def list_attachment_details(self, *, attachment_id: str, version_number: int) -> _t.DetailedVersion:
         """
         Get version details for attachment version
@@ -3995,6 +4295,10 @@ class _ConfluenceVersionResource:
         Permission to view the blog post and its corresponding space.
         """
         return cast('_t.GetBlogPostVersionsResponse', self._runtime.call('get_blog_post_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def list_blog_post_versions_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.BlogPostVersion]:
+        """Iterate every item across pages of ``list_blog_post_versions``."""
+        return cast("Iterator[_t.BlogPostVersion]", self._runtime.paginate('get_blog_post_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
     def list_blog_post_details(self, *, blogpost_id: int, version_number: int) -> _t.DetailedVersion:
         """
@@ -4018,6 +4322,10 @@ class _ConfluenceVersionResource:
         """
         return cast('_t.GetPageVersionsResponse', self._runtime.call('get_page_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def list_page_versions_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.PageVersion]:
+        """Iterate every item across pages of ``list_page_versions``."""
+        return cast("Iterator[_t.PageVersion]", self._runtime.paginate('get_page_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def list_page_details(self, *, page_id: int, version_number: int) -> _t.DetailedVersion:
         """
         Get version details for page version
@@ -4039,6 +4347,10 @@ class _ConfluenceVersionResource:
         Permission to view the custom content and its corresponding page and space.
         """
         return cast('_t.GetCustomContentVersionsResponse', self._runtime.call('get_custom_content_versions', call_args({'custom_content_id': custom_content_id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def list_custom_content_versions_iter(self, *, custom_content_id: int, body_format: _t.CustomContentBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CustomContentVersion]:
+        """Iterate every item across pages of ``list_custom_content_versions``."""
+        return cast("Iterator[_t.CustomContentVersion]", self._runtime.paginate('get_custom_content_versions', call_args({'custom_content_id': custom_content_id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
     def list_custom_content_details(self, *, custom_content_id: int, version_number: int) -> _t.DetailedVersion:
         """
@@ -4062,6 +4374,10 @@ class _ConfluenceVersionResource:
         """
         return cast('_t.GetFooterCommentVersionsResponse', self._runtime.call('get_footer_comment_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
 
+    def list_footer_comment_versions_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CommentVersion]:
+        """Iterate every item across pages of ``list_footer_comment_versions``."""
+        return cast("Iterator[_t.CommentVersion]", self._runtime.paginate('get_footer_comment_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
+
     def list_footer_comment_details(self, *, id: int, version_number: int) -> _t.DetailedVersion:
         """
         Get version details for footer comment version
@@ -4083,6 +4399,10 @@ class _ConfluenceVersionResource:
         Permission to view the content of the page or blog post and its corresponding space.
         """
         return cast('_t.GetInlineCommentVersionsResponse', self._runtime.call('get_inline_comment_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort})))
+
+    def list_inline_comment_versions_iter(self, *, id: int, body_format: _t.PrimaryBodyRepresentation | Unset = UNSET, cursor: str | Unset = UNSET, limit: int | Unset = UNSET, sort: _t.VersionSortOrder | Unset = UNSET, max_items: int | None = None) -> Iterator[_t.CommentVersion]:
+        """Iterate every item across pages of ``list_inline_comment_versions``."""
+        return cast("Iterator[_t.CommentVersion]", self._runtime.paginate('get_inline_comment_versions', call_args({'id': id, 'body_format': body_format, 'cursor': cursor, 'limit': limit, 'sort': sort}), max_items=max_items))
 
     def list_inline_comment_details(self, *, id: int, version_number: int) -> _t.DetailedVersion:
         """
@@ -4974,7 +5294,7 @@ class _JiraFiltersResource:
     def __init__(self, runtime: RuntimeClient) -> None:
         self._runtime = runtime
 
-    def create(self, *, name: str, expand: str | Unset = UNSET, override_share_permissions: bool | Unset = UNSET, approximate_last_used: str | Unset = UNSET, description: str | Unset = UNSET, edit_permissions: builtins.list[_t.SharePermission] | Unset = UNSET, favourite: bool | Unset = UNSET, favourited_count: int | Unset = UNSET, id: str | Unset = UNSET, jql: str | Unset = UNSET, owner: _t.JiraUser | Unset = UNSET, search_url: str | Unset = UNSET, self_: str | Unset = UNSET, share_permissions: builtins.list[_t.SharePermission] | Unset = UNSET, shared_users: _t.UserList | Unset = UNSET, subscriptions: _t.FilterSubscriptionsList | Unset = UNSET, view_url: str | Unset = UNSET) -> _t.Filter:
+    def create(self, *, name: str, expand: str | Unset = UNSET, override_share_permissions: bool | Unset = UNSET, approximate_last_used: str | None | Unset = UNSET, description: str | Unset = UNSET, edit_permissions: builtins.list[_t.SharePermission] | Unset = UNSET, favourite: bool | Unset = UNSET, favourited_count: int | Unset = UNSET, id: str | Unset = UNSET, jql: str | Unset = UNSET, owner: _t.JiraUser | Unset = UNSET, search_url: str | Unset = UNSET, self_: str | Unset = UNSET, share_permissions: builtins.list[_t.SharePermission] | Unset = UNSET, shared_users: _t.UserList | Unset = UNSET, subscriptions: _t.FilterSubscriptionsList | Unset = UNSET, view_url: str | Unset = UNSET) -> _t.Filter:
         """
         Create filter
 
