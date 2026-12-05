@@ -7,6 +7,9 @@ sources:
     type: openapi
     path: contracts/jira-platform.json
     upstream: https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json
+    patch:   # null until a filter is used; the contract omits nullable
+      - {op: add, path: /components/schemas/Filter/properties/approximateLastUsed/nullable, value: true}
+      - {op: add, path: /components/schemas/FilterDetails/properties/approximateLastUsed/nullable, value: true}
     shape:
       - select:
           include: ["/rest/api/3/*"]
@@ -28,15 +31,17 @@ sources:
           operations:
             [get_custom_field_configuration, find_components_for_projects,
              get_field_association_schemes, get_projects_with_field_schemes,
-             search_field_association_scheme_fields, search_field_association_scheme_projects,
-             get_dashboards_paginated, get_fields_paginated, get_trashed_fields_paginated,
-             get_field_project_associations, get_contexts_for_field, get_default_values,
-             get_context_default_values, get_issue_type_mappings_for_contexts,
-             get_project_context_mapping, get_options_for_context,
-             get_contexts_for_field_deprecated, get_screens_for_field,
-             get_all_issue_field_options, get_selectable_issue_field_options,
-             get_visible_issue_field_options, get_all_field_configurations,
-             get_field_configuration_items, get_all_field_configuration_schemes,
+             search_field_association_scheme_fields,
+             search_field_association_scheme_projects, get_dashboards_paginated,
+             get_fields_paginated, get_trashed_fields_paginated,
+             get_field_project_associations, get_contexts_for_field,
+             get_default_values, get_context_default_values,
+             get_issue_type_mappings_for_contexts, get_project_context_mapping,
+             get_options_for_context, get_contexts_for_field_deprecated,
+             get_screens_for_field, get_all_issue_field_options,
+             get_selectable_issue_field_options, get_visible_issue_field_options,
+             get_all_field_configurations, get_field_configuration_items,
+             get_all_field_configuration_schemes,
              get_field_configuration_scheme_mappings,
              get_field_configuration_scheme_project_mapping, get_filters_paginated,
              bulk_get_groups, get_users_from_group, get_change_logs,
@@ -44,11 +49,12 @@ sources:
              get_issue_type_schemes_mapping, get_issue_type_scheme_for_projects,
              get_issue_type_screen_schemes, get_issue_type_screen_scheme_mappings,
              get_issue_type_screen_scheme_project_associations,
-             get_projects_for_issue_type_screen_scheme, get_precomputations, get_all_labels,
-             list_policies, search_projects, get_project_components_paginated,
-             get_project_versions_paginated, get_project_fields, get_screens,
-             get_screen_schemes, search, get_ui_modifications, bulk_get_users,
-             find_users_by_query, get_dynamic_webhooks_for_app,
+             get_projects_for_issue_type_screen_scheme, get_precomputations,
+             get_all_labels, list_policies, search_projects,
+             get_project_components_paginated, get_project_versions_paginated,
+             get_project_fields, get_screens, get_screen_schemes, search,
+             get_ui_modifications, bulk_get_users, find_users_by_query,
+             get_dynamic_webhooks_for_app,
              get_workflow_transition_rule_configurations, get_workflows_paginated,
              search_workflows, get_all_workflow_schemes]
   - name: agile
@@ -132,10 +138,59 @@ sources:
     type: openapi
     path: contracts/confluence-v2.json
     upstream: https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json
+    patch:   # parents are null at the top of a tree; the contract omits nullable
+      - {op: add, path: /components/schemas/ParentContentType/nullable, value: true}
+      - {op: add, path: /components/schemas/SpaceDescription/nullable, value: true}
+      - {op: add, path: /components/schemas/SpaceIcon/nullable, value: true}
+      - {op: add, path: /components/schemas/PageSingle/properties/parentId/nullable, value: true}
+      - {op: add, path: /components/schemas/PageBulk/properties/parentId/nullable, value: true}
+      - {op: add, path: /components/schemas/WhiteboardSingle/properties/parentId/nullable, value: true}
+      - {op: add, path: /components/schemas/DatabaseSingle/properties/parentId/nullable, value: true}
+      - {op: add, path: /components/schemas/SmartLinkSingle/properties/parentId/nullable, value: true}
+      - {op: add, path: /components/schemas/FolderSingle/properties/parentId/nullable, value: true}
     shape:
       - server: {url: "https://your-site.atlassian.net", prefix: /wiki/api/v2}
       - group: {by: tag}
       - auth: {schemes: {basic: basic}}
+      - paginate:   # the next page is a link in _links.next carrying ?cursor=
+          style: cursor
+          param: cursor
+          next: links.next
+          items: results
+          operations:
+            [get_attachment_comments, get_attachment_content_properties,
+           get_attachment_labels, get_attachment_versions, get_attachments,
+           get_available_space_permissions, get_available_space_roles,
+           get_blog_post_footer_comments, get_blog_post_inline_comments,
+           get_blog_post_labels, get_blog_post_like_users, get_blog_post_permissions,
+           get_blog_post_versions, get_blog_posts, get_blog_posts_in_space,
+           get_blogpost_attachments, get_blogpost_content_properties,
+           get_child_custom_content, get_child_pages, get_comment_content_properties,
+           get_custom_content_attachments, get_custom_content_by_type,
+           get_custom_content_by_type_in_blog_post,
+           get_custom_content_by_type_in_page, get_custom_content_by_type_in_space,
+           get_custom_content_comments, get_custom_content_content_properties,
+           get_custom_content_labels, get_custom_content_versions,
+           get_data_policy_spaces, get_database_content_properties,
+           get_database_descendants, get_database_direct_children,
+           get_database_entries, get_database_fields, get_database_permissions,
+           get_database_views, get_folder_content_properties, get_folder_descendants,
+           get_folder_direct_children, get_folder_permissions,
+           get_footer_comment_children, get_footer_comment_versions,
+           get_footer_comments, get_footer_like_users, get_forge_app_properties,
+           get_inline_comment_children, get_inline_comment_versions,
+           get_inline_comments, get_inline_like_users, get_label_attachments,
+           get_label_blog_posts, get_label_pages, get_labels, get_page_attachments,
+           get_page_content_properties, get_page_descendants,
+           get_page_direct_children, get_page_footer_comments,
+           get_page_inline_comments, get_page_labels, get_page_like_users,
+           get_page_permissions, get_page_versions, get_pages, get_pages_in_space,
+           get_smart_link_content_properties, get_smart_link_descendants,
+           get_smart_link_direct_children, get_space_content_labels, get_space_labels,
+           get_space_permissions_assignments, get_space_properties,
+           get_space_role_assignments, get_spaces, get_tasks,
+           get_whiteboard_content_properties, get_whiteboard_descendants,
+           get_whiteboard_direct_children, get_whiteboard_permissions]
   - name: confluence-v1
     namespace: confluence
     type: openapi

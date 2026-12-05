@@ -86730,6 +86730,17 @@
         "confluence",
         "content_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page.",
@@ -87297,6 +87308,17 @@
         "confluence",
         "content_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post.",
@@ -87864,6 +87886,17 @@
         "confluence",
         "content_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the database.",
@@ -88431,6 +88464,17 @@
         "confluence",
         "content_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the whiteboard.",
@@ -88998,6 +89042,17 @@
         "confluence",
         "content_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the folder.",
@@ -89761,6 +89816,17 @@
         "confluence",
         "attachment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Used to sort the result by a particular field.",
@@ -90223,6 +90289,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the attachment for which labels should be returned.",
@@ -90467,6 +90544,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the attachment for which content properties should be returned.",
@@ -91051,6 +91139,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the attachment to be queried for its versions. If you don't know the attachment ID, use Get attachments and filter the results.",
@@ -91308,6 +91407,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the attachment for which comments should be returned.",
@@ -91477,6 +91587,17 @@
         "confluence",
         "blog_post"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Filter the results based on blog post ids. Multiple blog post ids can be specified as a comma-separated list.",
@@ -92297,6 +92418,17 @@
         "confluence",
         "attachment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which attachments should be returned.",
@@ -92475,6 +92607,17 @@
         "confluence",
         "custom_content"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which custom content should be returned.",
@@ -92635,6 +92778,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which labels should be returned.",
@@ -92867,6 +93021,17 @@
         "confluence",
         "like"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which account IDs should be returned.",
@@ -93001,6 +93166,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which content properties should be returned.",
@@ -93670,6 +93846,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post to be queried for its versions. If you don't know the blog post ID, use Get blog posts and filter the results.",
@@ -94013,6 +94200,17 @@
         "confluence",
         "custom_content"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The type of custom content being requested. See: https://developer.atlassian.com/cloud/confluence/custom-content/ for additional details on custom content.",
@@ -94704,6 +94902,17 @@
         "confluence",
         "attachment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the custom content for which attachments should be returned.",
@@ -94877,6 +95086,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the custom content for which comments should be returned.",
@@ -95029,6 +95249,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the custom content for which labels should be returned.",
@@ -95271,6 +95502,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the custom content for which content properties should be returned.",
@@ -95840,6 +96082,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Filters on label ID. Multiple IDs can be specified as a comma-separated list.",
@@ -95994,6 +96247,17 @@
         "confluence",
         "attachment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the label for which attachments should be returned.",
@@ -96142,6 +96406,17 @@
         "confluence",
         "blog_post"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the label for which blog posts should be returned.",
@@ -96315,6 +96590,17 @@
         "confluence",
         "page"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the label for which pages should be returned.",
@@ -96493,6 +96779,17 @@
         "confluence",
         "page"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Filter the results based on page ids. Multiple page ids can be specified as a comma-separated list.",
@@ -97376,6 +97673,17 @@
         "confluence",
         "attachment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which attachments should be returned.",
@@ -97554,6 +97862,17 @@
         "confluence",
         "custom_content"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which custom content should be returned.",
@@ -97714,6 +98033,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which labels should be returned.",
@@ -97946,6 +98276,17 @@
         "confluence",
         "like"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which like count should be returned.",
@@ -98170,6 +98511,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which content properties should be returned.",
@@ -99034,6 +99386,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page to be queried for its versions. If you don't know the page ID, use Get pages and filter the results.",
@@ -99533,6 +99896,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the whiteboard for which content properties should be returned.",
@@ -100188,6 +100562,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent whiteboard.",
@@ -100326,6 +100711,17 @@
         "confluence",
         "descendants"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the whiteboard.",
@@ -100932,6 +101328,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the database for which content properties should be returned.",
@@ -101596,6 +102003,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent database.",
@@ -101734,6 +102152,17 @@
         "confluence",
         "descendants"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the database.",
@@ -102067,6 +102496,17 @@
         "confluence",
         "database"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The Confluence content ID of the database, represented as an ASCII decimal-digit string.",
@@ -102286,6 +102726,17 @@
         "confluence",
         "database"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The Confluence content ID of the database, represented as an ASCII decimal-digit string.",
@@ -102516,6 +102967,17 @@
         "confluence",
         "database"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The Confluence content ID of the database, represented as an ASCII decimal-digit string.",
@@ -103201,6 +103663,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the Smart Link in the content tree for which content properties should be returned.",
@@ -103865,6 +104338,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent smart link.",
@@ -104003,6 +104487,17 @@
         "confluence",
         "descendants"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the smart link.",
@@ -104594,6 +105089,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the folder for which content properties should be returned.",
@@ -105258,6 +105764,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent folder.",
@@ -105396,6 +105913,17 @@
         "confluence",
         "descendants"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the folder.",
@@ -105760,6 +106288,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the custom content to be queried for its versions. If you don't know the custom content ID, use Get custom-content by type and filter the results.",
@@ -106042,6 +106581,17 @@
         "confluence",
         "space"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Filter the results to spaces based on their IDs. Multiple IDs can be specified as a comma-separated list.",
@@ -106573,6 +107123,17 @@
         "confluence",
         "blog_post"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which blog posts should be returned.",
@@ -106746,6 +107307,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which labels should be returned.",
@@ -106898,6 +107470,17 @@
         "confluence",
         "label"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which labels should be returned.",
@@ -107050,6 +107633,17 @@
         "confluence",
         "custom_content"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which custom content should be returned.",
@@ -107306,6 +107900,17 @@
         "confluence",
         "page"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which pages should be returned.",
@@ -107484,6 +108089,17 @@
         "confluence",
         "space_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which space properties should be returned.",
@@ -108044,6 +108660,17 @@
         "confluence",
         "space_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space to be returned.",
@@ -108162,6 +108789,17 @@
         "confluence",
         "space_permissions"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Used for pagination, this opaque cursor will be returned in the `next` URL in the `Link` response header. Use the relative URL in the `Link` header to retrieve the `next` set of results.",
@@ -108714,6 +109352,17 @@
         "confluence",
         "space_roles"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The space ID for which to filter available space roles; if empty, return all available space roles for the tenant.",
@@ -109322,6 +109971,17 @@
         "confluence",
         "space_roles"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the space for which to retrieve assignments.",
@@ -109608,6 +110268,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which footer comments should be returned.",
@@ -109782,6 +110453,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page for which inline comments should be returned.",
@@ -109963,6 +110645,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which footer comments should be returned.",
@@ -110137,6 +110830,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the blog post for which inline comments should be returned.",
@@ -110298,6 +111002,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field.",
@@ -110911,6 +111626,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent comment for which footer comment children should be returned.",
@@ -111143,6 +111869,17 @@
         "confluence",
         "like"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the footer comment for which like count should be returned.",
@@ -111367,6 +112104,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the footer comment for which versions should be returned",
@@ -111609,6 +112357,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The content format type to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field.",
@@ -112222,6 +112981,17 @@
         "confluence",
         "comment"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent comment for which inline comment children should be returned.",
@@ -112454,6 +113224,17 @@
         "confluence",
         "like"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the inline comment for which like count should be returned.",
@@ -112678,6 +113459,17 @@
         "confluence",
         "version"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the inline comment for which versions should be returned",
@@ -112935,6 +113727,17 @@
         "confluence",
         "content_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the comment for which content properties should be returned.",
@@ -113569,6 +114372,17 @@
         "confluence",
         "task"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The content format types to be returned in the `body` field of the response. If available, the representation will be available under a response field of the same name under the `body` field.",
@@ -114097,6 +114911,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent page. If you don't know the page ID, use Get pages and filter the results.",
@@ -114226,6 +115051,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent custom content. If you don't know the custom content ID, use Get custom-content and filter the results.",
@@ -114364,6 +115200,17 @@
         "confluence",
         "children"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the parent page.",
@@ -114612,6 +115459,17 @@
         "confluence",
         "descendants"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "The ID of the page.",
@@ -115080,6 +115938,17 @@
         "confluence",
         "data_policies"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Filter the results to spaces based on their IDs. Multiple IDs can be specified as a comma-separated list.",
@@ -116895,6 +117764,17 @@
         "confluence",
         "app_properties"
       ],
+      "pagination": {
+        "cursor_param": "cursor",
+        "items": [
+          "results"
+        ],
+        "kind": "cursor",
+        "next_cursor": [
+          "links",
+          "next"
+        ]
+      },
       "params": [
         {
           "docs": "Used for pagination, this opaque cursor represents the last returned property key. It will be included in the response body as the next link. Use this key to request the next set of results.",
@@ -133149,9 +134029,12 @@
           "name": "approximate_last_used",
           "required": false,
           "type": {
-            "format": "date-time",
-            "kind": "primitive",
-            "scalar": "datetime"
+            "inner": {
+              "format": "date-time",
+              "kind": "primitive",
+              "scalar": "datetime"
+            },
+            "kind": "nullable"
           },
           "wire_name": "approximateLastUsed"
         },
@@ -133309,9 +134192,12 @@
           "name": "approximate_last_used",
           "required": false,
           "type": {
-            "format": "date-time",
-            "kind": "primitive",
-            "scalar": "datetime"
+            "inner": {
+              "format": "date-time",
+              "kind": "primitive",
+              "scalar": "datetime"
+            },
+            "kind": "nullable"
           },
           "wire_name": "approximateLastUsed"
         },
@@ -185762,8 +186648,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -185771,8 +186660,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -185942,8 +186834,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -185951,8 +186846,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -186702,8 +187600,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -186711,8 +187612,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -186956,8 +187860,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -186965,8 +187872,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -187303,16 +188213,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -187782,8 +188698,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -187791,8 +188710,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -188738,8 +189660,11 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -188755,8 +189680,11 @@
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -191466,8 +192394,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -191475,8 +192406,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -192331,8 +193265,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -192340,8 +193277,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -194418,8 +195358,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -194427,8 +195370,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -194718,8 +195664,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -194727,8 +195676,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -195830,8 +196782,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -195839,8 +196794,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -196624,8 +197582,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -196633,8 +197594,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -196909,16 +197873,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -197436,8 +198406,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -197445,8 +198418,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -198509,8 +199485,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -198518,8 +199497,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -198849,8 +199831,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -198858,8 +199843,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -200264,8 +201252,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -200273,8 +201264,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -200463,16 +201457,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -201192,16 +202192,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -202771,8 +203777,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -202780,8 +203789,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -203019,8 +204031,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -203028,8 +204043,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
@@ -203718,8 +204736,11 @@
           "name": "parent_id",
           "required": false,
           "type": {
-            "kind": "primitive",
-            "scalar": "string"
+            "inner": {
+              "kind": "primitive",
+              "scalar": "string"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentId"
         },
@@ -203727,8 +204748,11 @@
           "name": "parent_type",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ParentContentType"
+            "inner": {
+              "kind": "ref",
+              "name": "ParentContentType"
+            },
+            "kind": "nullable"
           },
           "wire_name": "parentType"
         },
