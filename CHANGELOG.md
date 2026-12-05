@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.2.0...v0.3.0) (2026-12-05)
+
+
+### Features
+
+* Confluence --all, nullable fixes, safe live verifier, leaner agent output ([#4](https://github.com/mikejhill/codapact-atlassian/issues/4)) ([12169c9](https://github.com/mikejhill/codapact-atlassian/commit/12169c991e110d3b6571a8ebb07afab5f7f1e7e2))
+
 ## [0.2.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.1.0...v0.2.0) (2026-12-04)
 
 
