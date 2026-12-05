@@ -188213,16 +188213,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -189654,8 +189660,11 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -189671,8 +189680,11 @@
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -197861,16 +197873,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -201439,16 +201457,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {
@@ -202168,16 +202192,22 @@
           "name": "description",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "ConfluenceSpaceDescription"
+            "inner": {
+              "kind": "ref",
+              "name": "ConfluenceSpaceDescription"
+            },
+            "kind": "nullable"
           }
         },
         {
           "name": "icon",
           "required": false,
           "type": {
-            "kind": "ref",
-            "name": "SpaceIcon"
+            "inner": {
+              "kind": "ref",
+              "name": "SpaceIcon"
+            },
+            "kind": "nullable"
           }
         },
         {

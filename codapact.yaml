@@ -140,6 +140,8 @@ sources:
     upstream: https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json
     patch:   # parents are null at the top of a tree; the contract omits nullable
       - {op: add, path: /components/schemas/ParentContentType/nullable, value: true}
+      - {op: add, path: /components/schemas/SpaceDescription/nullable, value: true}
+      - {op: add, path: /components/schemas/SpaceIcon/nullable, value: true}
       - {op: add, path: /components/schemas/PageSingle/properties/parentId/nullable, value: true}
       - {op: add, path: /components/schemas/PageBulk/properties/parentId/nullable, value: true}
       - {op: add, path: /components/schemas/WhiteboardSingle/properties/parentId/nullable, value: true}

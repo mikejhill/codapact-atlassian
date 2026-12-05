@@ -79,6 +79,7 @@ class Verifier:
         done = subprocess.run(
             [*argv, *words],
             env=environ,
+            stdin=subprocess.DEVNULL,  # never wait on a prompt the person cannot see
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -103,13 +104,21 @@ class Verifier:
 
     def clean(self) -> None:
         for label, words in reversed(self.cleanup):
-            run = self.cli(*words, write=True)
+            run = self.cli(*words, "--yes", write=True)  # the CLI asks before deletes
             gone = run.code == 0 or "404" in run.err
             self.results.append(
                 (f"cleanup {label}", "ok" if gone else f"FAIL: exit {run.code}")
             )
-            print(f"  {'ok  ' if gone else 'FAIL'} cleanup {label}")
+            reason = "" if gone else f" (exit {run.code}: {_last_line(run.err)})"
+            print(f"  {'ok  ' if gone else 'FAIL'} cleanup {label}{reason}")
+            if not gone:
+                print(f"       left behind: delete it with {' '.join(words)} --yes")
         self.cleanup.clear()
+
+
+def _last_line(text: str) -> str:
+    lines_ = [line for line in text.splitlines() if line.strip()]
+    return lines_[-1][:200] if lines_ else "no message"
 
 
 def expect(run: Run, code: int = 0) -> Run:
@@ -187,6 +196,7 @@ def read_checks(v: Verifier) -> None:
                 "jsonl",
             )
         )
+        _no_warnings(run)
         return f"{len(lines(run))} spaces (one per page)"
 
     v.check("confluence spaces --all (link cursor)", spaces)
@@ -225,6 +235,9 @@ def read_checks(v: Verifier) -> None:
                 expect(v.cli("teams", "teams", "query", "--org-id", o.org_id)) and None
             ),
         )
+    else:
+        v.results.append(("teams query", "skipped: no --org-id"))
+        print("  skip teams query: no --org-id")
 
     def guard() -> None:
         run = v.cli(
