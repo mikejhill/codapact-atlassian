@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.0...v0.3.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **release:** hand off tag rebuilds to a tag-ref run ([#9](https://github.com/mikejhill/codapact-atlassian/issues/9)) ([86eeb71](https://github.com/mikejhill/codapact-atlassian/commit/86eeb71da822979cde2a32a047f9dfb1286e450b))
+
 ## [0.3.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.2.0...v0.3.0) (2026-12-05)
 
 
