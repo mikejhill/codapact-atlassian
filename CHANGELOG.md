@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.1...v0.3.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **release:** check out the tag run's own commit ([#12](https://github.com/mikejhill/codapact-atlassian/issues/12)) ([8ad2214](https://github.com/mikejhill/codapact-atlassian/commit/8ad2214dbfe446d39a7d2f9331c6ab6c8687d925))
+
 ## [0.3.1](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.0...v0.3.1) (2026-12-09)
 
 
