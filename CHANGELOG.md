@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.3...v0.4.0) (2026-12-22)
+
+
+### Features
+
+* serve the CLI as a local MCP server ([#18](https://github.com/mikejhill/codapact-atlassian/issues/18)) ([5385377](https://github.com/mikejhill/codapact-atlassian/commit/5385377b28786aa1e94e59f96dc9d01269b65cb1))
+
 ## [0.3.3](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.2...v0.3.3) (2026-12-22)
 
 
