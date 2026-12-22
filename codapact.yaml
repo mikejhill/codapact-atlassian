@@ -218,6 +218,11 @@ cli:
   extensions: ["codapact_atlassian._docformat:extension"]
   # --slim / ATLASSIAN_SLIM=1: links, avatars and icons repeated on every user, project and issue
   slim: [self, avatarUrls, iconUrl, avatarId, expand, _expandable]
+  mcp:   # codapact-atlassian mcp serve; read-only unless started with --access
+    instructions: >-
+      Rich text is Markdown both ways: give an issue's description, a comment's or page's
+      body, and a worklog's comment as a plain Markdown string, whatever the schema says.
+      The active persona decides which tools exist; a person picks another with --persona.
   skill: {path: skills/codapact-atlassian}
   auth:
     basic:
