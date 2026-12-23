@@ -223,6 +223,9 @@ cli:
       Rich text is Markdown both ways: give an issue's description, a comment's or page's
       body, and a worklog's comment as a plain Markdown string, whatever the schema says.
       The active persona decides which tools exist; a person picks another with --persona.
+      Jira answers an issue search with an empty list, not an error, when the JQL names a
+      field, project or value that does not exist, and when the sign-in has expired. Before
+      reporting that nothing matches, check the names, and call jira_myself_get_current_user.
   skill: {path: skills/codapact-atlassian}
   auth:
     basic:
