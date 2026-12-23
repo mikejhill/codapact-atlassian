@@ -1,13 +1,13 @@
 {
-  "config_sha256": "63e14effe4411ab12dc3812aa9ec4cdbf674ce1f02b76692a8a692fa84ba09bd",
+  "config_sha256": "f5529edebbb5774d9ebdad4d07c695b6b4f41a6db1227e7251e5d77d073bd4d7",
   "files": {
-    "README.md": "29dc6eb3e67c2ef1955ca972ea697b6c6f89de0387cc58a8ecaf827e83949cf7",
-    "pyproject.toml": "72924fe91a619eb83a58fd570b7e087ffe9cd49544224a969f9c16c7eb7b05e5",
+    "README.md": "95f8d2c11c708d86cf5963daba3648f0dd9777f7377fa08dd6132c8ac53ae3ca",
+    "pyproject.toml": "f221b022acf387f518264db34e05ff51b11bb06a63018fb3c583c1a6561ee8c5",
     "src/codapact_atlassian/__init__.py": "3f8520699fcec7d8b424893d67361a24eb63be7e46eca815a138c2bc8ef4cf0e",
     "src/codapact_atlassian/__main__.py": "c66f72e21443a96f151e35aebc1c0711090aaf3eff12540bb4e3f67c2f06bc1c",
     "src/codapact_atlassian/_docformat.py": "93d9d1bb44f97c43865f8d159738a4a640767788c2563559e8e704010fb84f2c",
     "src/codapact_atlassian/_model.json": "08eed9352403613e8e02a4491f1ea1a53b85f0a47ab0cd28b00c0c3a82044736",
-    "src/codapact_atlassian/cli.py": "8275ec6335f8f0e9a2833ee0b242b6b73038bc0252faf77c907ebc5afb9b3595",
+    "src/codapact_atlassian/cli.py": "ac0172b9050b0298e984da61ca6e648003c4bfd59bac05b368596c20747bccbc",
     "src/codapact_atlassian/client.py": "a765a12132e1396ff514668caa77bcccd2728b9b7e3f92b15032f14d979f760b",
     "src/codapact_atlassian/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/codapact_atlassian/skill/SKILL.md": "a49446472800e46c883aae56df3ee123564b3cda6f5e7162ceffac581ec6aea6",
@@ -15,8 +15,8 @@
     "tests/e2e.json": "fc89e6e2163dfa77d2ddc44d80ac8548ad2e7fb449a08249ac351e83584913ea",
     "tests/test_e2e.py": "b89a0d338268695a7f0e7faf4e703eefe7485cb44133fba05b2c6781f1e256c9"
   },
-  "generated_at": "2026-12-22T06:01:52Z",
-  "generator": "codapact/0.25.0",
+  "generated_at": "2026-12-23T02:24:33Z",
+  "generator": "codapact/0.25.1",
   "source": {
     "sha256": "96789e83ef0eb3afeeaf22547585b493f5a3f55c268a6857fc6cbacff62f699f",
     "sources": [
