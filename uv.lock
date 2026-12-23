@@ -166,7 +166,7 @@ mcp = [
 
 [[package]]
 name = "codapact-atlassian"
-version = "0.4.0"
+version = "0.4.1"
 source = { editable = "." }
 dependencies = [
     { name = "adflux" },
