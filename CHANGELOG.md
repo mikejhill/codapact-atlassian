@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/mikejhill/codapact-atlassian/compare/v0.4.0...v0.4.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* pick keys from the right record ([#20](https://github.com/mikejhill/codapact-atlassian/issues/20)) ([e5b743c](https://github.com/mikejhill/codapact-atlassian/commit/e5b743cd465fe47d3d1e92ad91a64a84e3a4fc46))
+
 ## [0.4.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.3.3...v0.4.0) (2026-12-22)
 
 
