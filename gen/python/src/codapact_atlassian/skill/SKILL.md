@@ -35,13 +35,14 @@ Do not repeat these steps for every command in the same session.
 
 ## For each task
 
-- Find the command with `describe --brief` (it lists groups; then `describe GROUP --brief`),
-  then run `uvx codapact-atlassian describe COMMAND` for its arguments before you first use
-  it. Add `--schemas` when you need the output schema.
+- Find the commands with `describe --brief` (it lists groups; then `describe GROUP --brief`),
+  then read the arguments of all of them in one call:
+  `uvx codapact-atlassian describe COMMAND [COMMAND ...]`. Add `--schemas` when you need the
+  output schema.
 - Commands outside your personas still run; switch personas when the task changes.
-- Ask only for what you need: Jira's `--fields summary,status` (and similar API filters)
-  first, then `--pick` or `--query` to keep only the keys you use, and `--slim` to drop
-  links, avatars and icons. `--all` (with `-o jsonl`) reads every page of a paginated list.
+- Ask only for what you need, from the first call: Jira's `--fields summary,status` (and
+  similar API filters) first, then `--pick` to keep only the keys you use (`describe COMMAND`
+  lists them under `pick_keys`), and `--slim` to drop links, avatars and icons. `--all` (with `-o jsonl`) reads every page of a paginated list.
 - On a non-zero exit, read the error and its hint, and look the code up in `exit_codes`.
 
 ## Rules
