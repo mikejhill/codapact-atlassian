@@ -300,7 +300,7 @@ def write_checks(v: Verifier) -> None:
                 key,
                 "--fields",
                 "description",
-                "--query",
+                "--extract",
                 "fields.description",
             )
         ).json()
@@ -355,7 +355,7 @@ def write_checks(v: Verifier) -> None:
                 page,
                 "--body-format",
                 "atlas_doc_format",
-                "--query",
+                "--extract",
                 "body.markdown.value",
             )
         ).json()

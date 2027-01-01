@@ -304,7 +304,7 @@ readme:
   repository: mikejhill/codapact-atlassian
   examples:
     - "personas"
-    - "jira issues get --issue-id-or-key PROJ-1 --query fields.description"
+    - "jira issues get --issue-id-or-key PROJ-1 --extract fields.description"
     - "jira issue-search search-issues --jql 'project = PROJ ORDER BY created DESC' --fields summary,status"
     - "jira issue-comments add-comment --issue-id-or-key PROJ-1 --markdown 'Deployed :white_check_mark:'"
     - "--persona agile agile board list-all-boards"
