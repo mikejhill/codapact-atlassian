@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/mikejhill/codapact-atlassian/compare/v0.4.1...v0.5.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* regenerate with Codapact 0.29.0 ([#26](https://github.com/mikejhill/codapact-atlassian/issues/26))
+
+### Features
+
+* regenerate with Codapact 0.29.0 ([#26](https://github.com/mikejhill/codapact-atlassian/issues/26)) ([38c93da](https://github.com/mikejhill/codapact-atlassian/commit/38c93da7800eccfdf984486f74a7aee09019a248))
+
 ## [0.4.1](https://github.com/mikejhill/codapact-atlassian/compare/v0.4.0...v0.4.1) (2026-12-23)
 
 
